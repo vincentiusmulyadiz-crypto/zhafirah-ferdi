@@ -216,23 +216,23 @@
   .s2 .ph { position: absolute; inset: 0; }
   /* template layout (photo pinned to the top, fading into the section below); the photo file has its bare top
      wall cut off (1183x1130 of 1280), so the section is that much shorter: 2:3 minus the cut, same scale as before */
-  .s2 .ph img { position: absolute; top: 0; left: 50%; height: 119.18cqw; width: auto; max-width: none; translate: -50% 0;
-    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  .s2 .ph img { position: absolute; top: 0; left: 50%; height: 100%; width: auto; max-width: none; translate: -50% 0; }   /* photo fills the section top to bottom: no dark band under it */
   /* soft dark veils behind the verse (top) and the countdown (bottom), eased in many small steps: no visible band */
   .s2::before, .s2::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .5), rgba(12, 9, 8, .4) 22%, rgba(12, 9, 8, .25) 45%, rgba(12, 9, 8, .11) 68%, rgba(12, 9, 8, .03) 86%, rgba(12, 9, 8, 0)); }
-  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .05) 14%, rgba(12, 9, 8, .14) 28%, rgba(12, 9, 8, .27) 44%, rgba(12, 9, 8, .42) 62%, rgba(12, 9, 8, .56) 80%, rgba(12, 9, 8, .66)); }
+  .s2::before, .s2::after { height: 32%; background: linear-gradient(rgba(12, 9, 8, .42), rgba(12, 9, 8, .33) 22%, rgba(12, 9, 8, .21) 45%, rgba(12, 9, 8, .09) 68%, rgba(12, 9, 8, .02) 86%, rgba(12, 9, 8, 0)); }
+  .s2::before { top: 0; }
+  .s2::after { bottom: 0; scale: 1 -1; }   /* same veil, mirrored: top and bottom equally light */
   .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
   .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
-  .s2 .bot { padding: 0 6cqw 7cqw; }   /* block sits just under the faces */
+  .s2 .bot { padding: 0 6cqw 10cqw; }   /* block sits just under the faces */
   .s2 .ar { font: 400 2cqw / 1.5 'Amiri', serif; direction: rtl; white-space: nowrap; margin-bottom: 1cqw; }
   .s2 .tr { font: 400 1.95cqw / 1.5 var(--sans); text-align: justify; text-align-last: center; }   /* 4 lines, last one centred */
   .s2 .src { margin-top: 1cqw; font: 600 1.9cqw / 1 var(--title); letter-spacing: .1em; }
   /* save-the-date block like the reference: small caps label, hairline, big stacked date, divider, open countdown */
-  .s2 .when { font: 400 9cqw / 1.08 var(--script); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }   /* same face as the couple names, regular weight, soft shadow only */
+  .s2 .when { font: 400 9cqw / 1.08 var(--script); color: #7A221C; text-shadow: 0 0 3px rgba(251, 244, 232, .8), 0 0 12px rgba(251, 244, 232, .5); }   /* same face as the couple names, regular weight, soft shadow only */
   .s2 .when span { display: block; }
-  .s2 .div { display: block; width: 52cqw; height: auto; margin: 3cqw auto 3cqw; opacity: .9; }   /* thin divider, as wide as the countdown */
-  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5cqw; max-width: 52cqw; margin: 0 auto 4.2cqw; }
+  .s2 .div { display: block; width: 52cqw; height: auto; margin: 1.6cqw auto 2.2cqw; opacity: .9; }   /* thin divider, as wide as the countdown */
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5cqw; max-width: 52cqw; margin: 0 auto 3.4cqw; }
   .cd b { display: block; font: 400 6cqw / 1 var(--sans); font-variant-numeric: tabular-nums; }
   .cd span { display: block; margin-top: 1cqw; font: 400 2.3cqw / 1.2 var(--sans); letter-spacing: .04em; }
   .s2 .btn { min-height: 0; padding: 1.6cqw 4.6cqw; gap: 1.4cqw; font-size: 2.4cqw; color: #fff; }  .s2 .btn { text-decoration: none; }
