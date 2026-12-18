@@ -515,11 +515,16 @@
   .lb-prev, .lb-next { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; }
   .lb-prev { left: 8px; } .lb-next { right: 8px; }
   .lb-n { color: #E9DCC6; font: 400 13px / 1 var(--title); letter-spacing: .2em; }
-  .lb-th { display: flex; gap: 8px; width: min(100%, 480px); padding: 2px 14px 4px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+  /* thumbnail strip: the current photo always scrolls to the centre, a gold frame glides to it */
+  .lb-th { position: relative; display: flex; gap: 8px; width: min(100%, 480px); padding: 6px 0 8px; overflow-x: auto; scrollbar-width: none; }
   .lb-th::-webkit-scrollbar { display: none; }
-  .lb-th button { flex: 0 0 auto; width: 52px; height: 70px; padding: 0; border-radius: 6px; overflow: hidden; background: #2A1A14; opacity: .45; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .25s, outline-color .25s; }
-  .lb-th button.cur { opacity: 1; outline-color: #D9B77E; }
+  .lb-th::before, .lb-th::after { content: ''; flex: 0 0 calc(50% - 34px); }   /* side room so the first / last photo can centre too */
+  .lb-th button { flex: 0 0 auto; width: 52px; height: 70px; padding: 0; border-radius: 6px; overflow: hidden; background: #2A1A14; opacity: .4; transform: scale(.92); transition: opacity .3s, transform .3s; }
+  .lb-th button.thumb-on { opacity: 1; transform: none; }
   .lb-th img { width: 100%; height: 100%; object-fit: cover; }
+  .lb-th .hl { position: absolute; top: 6px; left: 0; z-index: 1; width: 52px; height: 70px; border: 2px solid #D9B77E; border-radius: 6px; pointer-events: none;
+    box-shadow: 0 0 0 3px rgba(217, 183, 126, .22), 0 4px 14px rgba(0, 0, 0, .45); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+  @media (prefers-reduced-motion: reduce) { .lb-th .hl, .lb-th button { transition: none; } }
   /* batik band on the seam between two sections (half over each) */
   .strip { position: relative; z-index: 6; width: min(100%, 480px); height: min(10 * var(--u), 46px); margin: calc(min(10 * var(--u), 46px) / -2) auto;
     background: url(assets/ornament/batik-strip.webp) 50% 50% / auto 100% repeat-x; box-shadow: 0 1px 4px rgba(40, 15, 10, .35); }
@@ -1567,17 +1572,25 @@
   const lb = $('#lb'), lbImg = $('#lbImg'), shots = [...$$('.grid figure img')];
   let cur = 0, lastFocus = null;
   $('#lbTh').innerHTML = shots.map((im, i) => `<button type="button" aria-label="Foto ${i + 1}"><img src="${im.getAttribute('src')}" alt="" loading="lazy" /></button>`).join('');
-  const thumbs = [...$$('#lbTh button')];
-  const show = i => {
+  const thumbs = [...$$('#lbTh button')], strip = $('#lbTh'), hl = document.createElement('span');
+  hl.className = 'hl'; hl.setAttribute('aria-hidden', 'true'); strip.append(hl);
+  // gold frame glides onto the current thumbnail, the strip scrolls it to the centre
+  const focusThumb = (smooth = true) => {
+    const t = thumbs[cur];
+    hl.style.transition = smooth ? '' : 'none';   // on opening: frame jumps straight to the photo
+    hl.style.transform = `translateX(${t.offsetLeft}px)`;
+    strip.scrollTo({ left: t.offsetLeft + t.offsetWidth / 2 - strip.clientWidth / 2, behavior: smooth && !reduce ? 'smooth' : 'auto' });
+  };
+  const show = (i, smooth = true) => {
     cur = (i + shots.length) % shots.length;
     lbImg.classList.add('swap');
     setTimeout(() => { lbImg.src = shots[cur].src; lbImg.alt = shots[cur].alt; lbImg.onload = () => lbImg.classList.remove('swap'); }, 120);
     $('#lbN').textContent = [cur + 1, shots.length].map(n => String(n).padStart(2, '0')).join(' / ');
-    thumbs.forEach((t, k) => t.classList.toggle('cur', k === cur));
-    const t = thumbs[cur]; $('#lbTh').scrollLeft = t.offsetLeft - ($('#lbTh').clientWidth - t.offsetWidth) / 2;
+    thumbs.forEach((t, k) => { t.classList.toggle('thumb-on', k === cur); t.setAttribute('aria-current', k === cur ? 'true' : 'false'); });
+    focusThumb(smooth);
   };
   const openLb = i => { lastFocus = document.activeElement; lb.hidden = false; document.documentElement.style.overflow = 'hidden';
-    show(i); requestAnimationFrame(() => lb.classList.add('on')); $('.lb-x').focus(); };
+    show(i, false); requestAnimationFrame(() => lb.classList.add('on')); $('.lb-x').focus(); };
   const closeLb = () => { lb.classList.remove('on'); document.documentElement.style.overflow = '';
     setTimeout(() => { lb.hidden = true; }, 350); if (lastFocus) lastFocus.focus(); };
   $$('.grid figure').forEach((fg, i) => { fg.addEventListener('click', () => openLb(i));
