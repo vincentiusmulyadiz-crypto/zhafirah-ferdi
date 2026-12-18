@@ -208,18 +208,21 @@
   /* ---------- section 2: couple photo, Ar-Rum 21, countdown ---------- */
   /* portrait 2:3 crop of the landscape photo: the couple stay whole in the middle, only the flower sides are trimmed */
   .s2 {
-    position: relative; width: min(100%, 480px); aspect-ratio: 2 / 3; margin: 0 auto; overflow: hidden; overflow: clip;
+    position: relative; width: min(100%, 480px); aspect-ratio: 3 / 5; margin: 0 auto; overflow: hidden; overflow: clip;
     display: flex; flex-direction: column; justify-content: space-between; background: #15100E; color: #fff; text-align: center;
     container-type: inline-size;   /* every size below follows the section width */
   }
   .s2[hidden], .s3[hidden], .s4[hidden], .s5[hidden], .s6[hidden], .s7[hidden], .s8[hidden], .s9[hidden] { display: none; }
   .s2 .ph { position: absolute; inset: 0; }
-  .s2 .ph img { position: absolute; top: 0; left: 50%; height: 90%; width: auto; max-width: none; translate: -50% 0;   /* zoomed out: photo pinned to the top, fades into the dark section below */
-    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
-  /* soft dark veils like the reference: behind the verse at the top, behind the countdown at the bottom */
+  /* photo raised (-18%): the bare wall above the couple goes off the top, faces sit just under the verse and
+     the date block starts below their shoulders; its lower edge melts into the dark section */
+  .s2 .ph img { position: absolute; top: -18%; left: 50%; height: 90%; width: auto; max-width: none; translate: -50% 0;
+    -webkit-mask-image: linear-gradient(#000 55%, rgba(0, 0, 0, .85) 68%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .18) 93%, transparent);
+    mask-image: linear-gradient(#000 55%, rgba(0, 0, 0, .85) 68%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .18) 93%, transparent); }
+  /* soft dark veils behind the verse (top) and the countdown (bottom), eased in many small steps: no visible band */
   .s2::before, .s2::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .55), rgba(12, 9, 8, .32) 50%, rgba(12, 9, 8, 0)); }
-  .s2::after { bottom: 0; height: 66%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .38) 30%, rgba(12, 9, 8, .62)); }
+  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .6), rgba(12, 9, 8, .48) 22%, rgba(12, 9, 8, .3) 45%, rgba(12, 9, 8, .14) 68%, rgba(12, 9, 8, .04) 86%, rgba(12, 9, 8, 0)); }
+  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .05) 14%, rgba(12, 9, 8, .16) 28%, rgba(12, 9, 8, .32) 44%, rgba(12, 9, 8, .5) 62%, rgba(12, 9, 8, .66) 80%, rgba(12, 9, 8, .76)); }
   .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
   .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
   .s2 .bot { padding: 0 6cqw 19cqw; }   /* block sits just under the faces */
@@ -979,7 +982,7 @@
   (function(){
     var SUPABASE_URL = 'https://uazfzmuvunmhnjdfxbbi.supabase.co';
     var ANON_KEY = 'sb_publishable_Kbhrasv4jWCwnd52QRvprQ_1bJ-EDpe';
-    var CUSTOMER_ID = ''; // TODO: sama dengan CUSTOMER_ID di bawah
+    var CUSTOMER_ID = '33fc4cf2-8f10-4e3e-80de-7db31e865690';
     if (!SUPABASE_URL || !ANON_KEY || !CUSTOMER_ID) return;
     var DEVICE_KEY = 'joyever_device_id';
     function getDeviceId(){
@@ -1424,11 +1427,10 @@
   addEventListener('scroll', onRvScroll, { passive: true }); addEventListener('resize', onRvScroll);
 
   /* ---------- RSVP + wishes (Supabase, Joyever RSVP Dashboard) ---------- */
-  // TODO: isi CUSTOMER_ID & OWNER_ID dari RSVP Dashboard Joyever (selama kosong: RSVP terkunci, batas perangkat nonaktif)
   const SUPABASE_URL = 'https://uazfzmuvunmhnjdfxbbi.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_Kbhrasv4jWCwnd52QRvprQ_1bJ-EDpe';
-  const CUSTOMER_ID = '';
-  const OWNER_ID = ''; // pemilik akun di RSVP Dashboard
+  const CUSTOMER_ID = '33fc4cf2-8f10-4e3e-80de-7db31e865690';
+  const OWNER_ID = 'd89f80ed-1ab8-4ca9-9234-1d97094cea88'; // pemilik akun di RSVP Dashboard
   const db = window.supabase && /^[0-9a-f-]{36}$/i.test(CUSTOMER_ID)
     ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
 
