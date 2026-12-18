@@ -343,10 +343,11 @@
   .s6 .head { position: relative; margin: 0 10cqw; text-align: center; }
   .s6 .head img { display: block; width: calc((100cqw - 12 * var(--u)) * .62); height: auto; margin: 0 auto 4cqw; filter: brightness(0) invert(.94) sepia(.3) drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); }
   .s6 h2 { font: 600 8.6cqw / 1.1 var(--title); color: #FBF3E6; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
-  /* every chapter card the same size: rows share the tallest card's height, the text sits centred in it */
-  .story { position: relative; margin-top: 10cqw; display: grid; grid-auto-rows: 1fr; row-gap: 10cqw; }
-  .story .pol { height: 100%; display: flex; flex-direction: column; }
-  .story .pol figcaption { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  /* same square photo frame on every card; each card's height follows its own text */
+  .story { position: relative; margin-top: 10cqw; display: grid; row-gap: 10cqw; }
+  /* tidy centred text: balanced line breaks, no lone word on the last line */
+  .story .pol figcaption { padding-left: 2.4cqw; padding-right: 2.4cqw; }
+  .story .pol p { text-align: center; text-wrap: pretty; line-height: 1.75; }
   .st { position: relative; padding: 0 13cqw; }   /* card centred; the rail runs in the left margin */
   /* twin gold rails with beads, checkpoint to checkpoint: none below the last one */
   .st:not(:last-child)::before { content: ''; position: absolute; left: 6.5cqw; top: 4.5cqw; bottom: -14.5cqw; width: 2.6cqw; margin-left: -1.3cqw;
