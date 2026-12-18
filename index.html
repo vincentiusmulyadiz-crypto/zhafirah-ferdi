@@ -343,9 +343,11 @@
   .s6 .head { position: relative; margin: 0 10cqw; text-align: center; }
   .s6 .head img { display: block; width: calc((100cqw - 12 * var(--u)) * .62); height: auto; margin: 0 auto 4cqw; filter: brightness(0) invert(.94) sepia(.3) drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); }
   .s6 h2 { font: 600 8.6cqw / 1.1 var(--title); color: #FBF3E6; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
-  .story { position: relative; margin-top: 10cqw; }
+  /* every chapter card the same size: rows share the tallest card's height, the text sits centred in it */
+  .story { position: relative; margin-top: 10cqw; display: grid; grid-auto-rows: 1fr; row-gap: 10cqw; }
+  .story .pol { height: 100%; display: flex; flex-direction: column; }
+  .story .pol figcaption { flex: 1; display: flex; flex-direction: column; justify-content: center; }
   .st { position: relative; padding: 0 13cqw; }   /* card centred; the rail runs in the left margin */
-  .st + .st { margin-top: 10cqw; }
   /* twin gold rails with beads, checkpoint to checkpoint: none below the last one */
   .st:not(:last-child)::before { content: ''; position: absolute; left: 6.5cqw; top: 4.5cqw; bottom: -14.5cqw; width: 2.6cqw; margin-left: -1.3cqw;
     background: radial-gradient(circle, #F1D89E 0 .55cqw, transparent .65cqw) 50% 0 / 2.6cqw 3.4cqw repeat-y,
@@ -843,19 +845,19 @@
   <div class="story">
     <div class="st">
       <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
-      <figure class="pol" data-rv="polL"><img src="assets/gallery/g5.webp" alt="Awal Bertemu" loading="lazy" decoding="async" style="--f:45%" /><figcaption lang="id"><b>Awal Bertemu</b><p>Kami berteman sejak kuliah di Universitas Diponegoro Kampus Rembang dengan prodi dan kelas yang sama. Namun, selama enam semester, kami hanya sebatas saling mengenal wajah. Hingga sebuah tugas kuliah mempertemukan kami dalam satu kelompok.</p><p>Berawal dari diskusi sederhana, tumbuh obrolan yang kian akrab, cerita yang saling dibagikan, hingga rasa nyaman yang hadir tanpa direncanakan. Tak disangka, pertemuan sederhana itu menjadi awal kisah cinta yang mengantarkan kami pada janji suci bersama.</p></figcaption></figure>
+      <figure class="pol" data-rv="polL"><img src="assets/story/s1.webp" alt="Awal Bertemu" loading="lazy" decoding="async" /><figcaption lang="id"><b>Awal Bertemu</b><p>Kami berteman sejak kuliah di Universitas Diponegoro Kampus Rembang dengan prodi dan kelas yang sama. Namun, selama enam semester, kami hanya sebatas saling mengenal wajah. Hingga sebuah tugas kuliah mempertemukan kami dalam satu kelompok.</p><p>Berawal dari diskusi sederhana, tumbuh obrolan yang kian akrab, cerita yang saling dibagikan, hingga rasa nyaman yang hadir tanpa direncanakan. Tak disangka, pertemuan sederhana itu menjadi awal kisah cinta yang mengantarkan kami pada janji suci bersama.</p></figcaption></figure>
     </div>
     <div class="st">
       <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
-      <figure class="pol" data-rv="polR"><img src="assets/gallery/g8.webp" alt="Pendekatan" loading="lazy" decoding="async" style="--f:30%" /><figcaption lang="id"><b>Pendekatan</b><p>Katanya cinta dapat tumbuh dengan kebersamaan. Seiring berjalannya waktu kami semakin dekat, saling bertukar cerita, saling support satu sama lain dan alam seakan terus berkonspirasi untuk menyatukan kami berdua.</p></figcaption></figure>
+      <figure class="pol" data-rv="polR"><img src="assets/story/s2.webp" alt="Pendekatan" loading="lazy" decoding="async" /><figcaption lang="id"><b>Pendekatan</b><p>Katanya cinta dapat tumbuh dengan kebersamaan. Seiring berjalannya waktu kami semakin dekat, saling bertukar cerita, saling support satu sama lain dan alam seakan terus berkonspirasi untuk menyatukan kami berdua.</p></figcaption></figure>
     </div>
     <div class="st">
       <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
-      <figure class="pol" data-rv="polL"><img src="assets/gallery/g2.webp" alt="Lamaran" loading="lazy" decoding="async" style="--f:20%" /><figcaption lang="id"><b>Lamaran <em>- 2026</em></b><p>Kehendak-Nya menuntun kami pada sebuah pertemuan yang tak pernah disangka hingga akhirnya membawa kami pada sebuah ikatan suci yang dicintai-Nya. Kami melangsungkan acara lamaran pada tanggal 30 Mei 2026.</p></figcaption></figure>
+      <figure class="pol" data-rv="polL"><img src="assets/story/s3.webp" alt="Lamaran" loading="lazy" decoding="async" /><figcaption lang="id"><b>Lamaran <em>- 2026</em></b><p>Kehendak-Nya menuntun kami pada sebuah pertemuan yang tak pernah disangka hingga akhirnya membawa kami pada sebuah ikatan suci yang dicintai-Nya. Kami melangsungkan acara lamaran pada tanggal 30 Mei 2026.</p></figcaption></figure>
     </div>
     <div class="st">
       <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
-      <figure class="pol" data-rv="polR"><img src="assets/gallery/g10.webp" alt="Menuju Halal" loading="lazy" decoding="async" style="--f:25%" /><figcaption lang="id"><b>Menuju Halal <em>- 2026</em></b><p>Percayalah, bukan karena bertemu lalu berjodoh tapi karena berjodohlah maka kami dipertemukan. Kami memutuskan untuk mengikrarkan janji suci pernikahan kami pada Kamis, 31 Desember 2026.</p><p>InsyaAllah, sebagaimana yang pernah dikatakan oleh Sayyidina Ali bin Abi Thalib, &ldquo;Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.&rdquo;</p></figcaption></figure>
+      <figure class="pol" data-rv="polR"><img src="assets/story/s4.webp" alt="Menuju Halal" loading="lazy" decoding="async" /><figcaption lang="id"><b>Menuju Halal <em>- 2026</em></b><p>Percayalah, bukan karena bertemu lalu berjodoh tapi karena berjodohlah maka kami dipertemukan. Kami memutuskan untuk mengikrarkan janji suci pernikahan kami pada Kamis, 31 Desember 2026.</p><p>InsyaAllah, sebagaimana yang pernah dikatakan oleh Sayyidina Ali bin Abi Thalib, &ldquo;Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.&rdquo;</p></figcaption></figure>
     </div>
   </div>
 </section>
