@@ -208,24 +208,23 @@
   /* ---------- section 2: couple photo, Ar-Rum 21, countdown ---------- */
   /* portrait 2:3 crop of the landscape photo: the couple stay whole in the middle, only the flower sides are trimmed */
   .s2 {
-    position: relative; width: min(100%, 480px); aspect-ratio: 3 / 5; margin: 0 auto; overflow: hidden; overflow: clip;
-    display: flex; flex-direction: column; justify-content: space-between; background: #15100E; color: #fff; text-align: center;
+    position: relative; width: min(100%, 480px); aspect-ratio: 1000 / 1342; margin: 0 auto; overflow: hidden; overflow: clip;
+    display: flex; flex-direction: column; justify-content: space-between; background: #2E0D0A; color: #fff; text-align: center;
     container-type: inline-size;   /* every size below follows the section width */
   }
   .s2[hidden], .s3[hidden], .s4[hidden], .s5[hidden], .s6[hidden], .s7[hidden], .s8[hidden], .s9[hidden] { display: none; }
   .s2 .ph { position: absolute; inset: 0; }
-  /* photo raised (-18%): the bare wall above the couple goes off the top, faces sit just under the verse and
-     the date block starts below their shoulders; its lower edge melts into the dark section */
-  .s2 .ph img { position: absolute; top: -18%; left: 50%; height: 90%; width: auto; max-width: none; translate: -50% 0;
-    -webkit-mask-image: linear-gradient(#000 55%, rgba(0, 0, 0, .85) 68%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .18) 93%, transparent);
-    mask-image: linear-gradient(#000 55%, rgba(0, 0, 0, .85) 68%, rgba(0, 0, 0, .5) 82%, rgba(0, 0, 0, .18) 93%, transparent); }
+  /* template layout (photo pinned to the top, fading into the section below); the photo file has its bare top
+     wall cut off (1183x1130 of 1280), so the section is that much shorter: 2:3 minus the cut, same scale as before */
+  .s2 .ph img { position: absolute; top: 0; left: 50%; height: 119.18cqw; width: auto; max-width: none; translate: -50% 0;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   /* soft dark veils behind the verse (top) and the countdown (bottom), eased in many small steps: no visible band */
   .s2::before, .s2::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .6), rgba(12, 9, 8, .48) 22%, rgba(12, 9, 8, .3) 45%, rgba(12, 9, 8, .14) 68%, rgba(12, 9, 8, .04) 86%, rgba(12, 9, 8, 0)); }
-  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .05) 14%, rgba(12, 9, 8, .16) 28%, rgba(12, 9, 8, .32) 44%, rgba(12, 9, 8, .5) 62%, rgba(12, 9, 8, .66) 80%, rgba(12, 9, 8, .76)); }
+  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(58, 14, 11, .5), rgba(58, 14, 11, .4) 22%, rgba(58, 14, 11, .25) 45%, rgba(58, 14, 11, .11) 68%, rgba(58, 14, 11, .03) 86%, rgba(58, 14, 11, 0)); }
+  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(58, 14, 11, 0), rgba(58, 14, 11, .05) 14%, rgba(58, 14, 11, .14) 28%, rgba(58, 14, 11, .27) 44%, rgba(58, 14, 11, .42) 62%, rgba(52, 13, 10, .56) 80%, rgba(46, 13, 10, .66)); }
   .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
   .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
-  .s2 .bot { padding: 0 6cqw 19cqw; }   /* block sits just under the faces */
+  .s2 .bot { padding: 0 6cqw 7cqw; }   /* block sits just under the faces */
   .s2 .ar { font: 400 2cqw / 1.5 'Amiri', serif; direction: rtl; white-space: nowrap; margin-bottom: 1cqw; }
   .s2 .tr { font: 400 1.95cqw / 1.5 var(--sans); text-align: justify; text-align-last: center; }   /* 4 lines, last one centred */
   .s2 .src { margin-top: 1cqw; font: 600 1.9cqw / 1 var(--title); letter-spacing: .1em; }
@@ -280,7 +279,7 @@
   .s4 .bgw i { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; overflow: hidden; }
   /* gallery photos as a slow crossfading slideshow; each one zooms in gently while it shows */
   .s4 .bgw img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; scale: 1;
-    transition: opacity 1.8s ease-in-out, scale 9s linear; will-change: opacity, scale; }
+    transition: opacity 1.1s ease-in-out, scale 6s linear; will-change: opacity, scale; }
   .s4 .bgw img.on { opacity: 1; scale: 1.1; }
   .s4 .bgw i::after { content: ''; position: absolute; inset: 0; background: rgba(22, 12, 8, .22); }
   @media (prefers-reduced-motion: reduce) { .s4 .bgw img, .s4 .bgw img.on { scale: 1; } }
@@ -1551,7 +1550,7 @@
       if (en.isIntersecting) {
         slides.forEach(im => { if (!im.src) { im.decoding = 'async'; im.src = im.dataset.src; } });
         if (!slides.some(im => im.classList.contains('on'))) slides[0].classList.add('on');
-        if (!timer) timer = setInterval(next, 5500);
+        if (!timer) timer = setInterval(next, 3500);
       } else { clearInterval(timer); timer = 0; }
     }, { rootMargin: '60% 0px' }).observe($('#s4'));
   }
