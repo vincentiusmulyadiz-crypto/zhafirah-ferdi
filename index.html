@@ -209,7 +209,7 @@
   /* portrait 2:3 crop of the landscape photo: the couple stay whole in the middle, only the flower sides are trimmed */
   .s2 {
     position: relative; width: min(100%, 480px); aspect-ratio: 1000 / 1342; margin: 0 auto; overflow: hidden; overflow: clip;
-    display: flex; flex-direction: column; justify-content: space-between; background: #2E0D0A; color: #fff; text-align: center;
+    display: flex; flex-direction: column; justify-content: space-between; background: #15100E; color: #fff; text-align: center;
     container-type: inline-size;   /* every size below follows the section width */
   }
   .s2[hidden], .s3[hidden], .s4[hidden], .s5[hidden], .s6[hidden], .s7[hidden], .s8[hidden], .s9[hidden] { display: none; }
@@ -220,8 +220,8 @@
     -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   /* soft dark veils behind the verse (top) and the countdown (bottom), eased in many small steps: no visible band */
   .s2::before, .s2::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
-  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(58, 14, 11, .5), rgba(58, 14, 11, .4) 22%, rgba(58, 14, 11, .25) 45%, rgba(58, 14, 11, .11) 68%, rgba(58, 14, 11, .03) 86%, rgba(58, 14, 11, 0)); }
-  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(58, 14, 11, 0), rgba(58, 14, 11, .05) 14%, rgba(58, 14, 11, .14) 28%, rgba(58, 14, 11, .27) 44%, rgba(58, 14, 11, .42) 62%, rgba(52, 13, 10, .56) 80%, rgba(46, 13, 10, .66)); }
+  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .5), rgba(12, 9, 8, .4) 22%, rgba(12, 9, 8, .25) 45%, rgba(12, 9, 8, .11) 68%, rgba(12, 9, 8, .03) 86%, rgba(12, 9, 8, 0)); }
+  .s2::after { bottom: 0; height: 72%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .05) 14%, rgba(12, 9, 8, .14) 28%, rgba(12, 9, 8, .27) 44%, rgba(12, 9, 8, .42) 62%, rgba(12, 9, 8, .56) 80%, rgba(12, 9, 8, .66)); }
   .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
   .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
   .s2 .bot { padding: 0 6cqw 7cqw; }   /* block sits just under the faces */
