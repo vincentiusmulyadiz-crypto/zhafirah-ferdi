@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#99846B" />
+<meta name="format-detection" content="telephone=no, date=no, email=no, address=no" />
+<meta name="msapplication-navbutton-color" content="#99846B" />
+<title>Zhafirah &amp; Ferdi | The Wedding of Zhafirah &amp; Ferdi</title>
+<meta name="description" content="Kamis, 31 Desember 2026 · Akad &amp; Resepsi · Graha Darussalam Cilacap" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://zhafirah-ferdi.joyever.id/" />
+<meta property="og:title" content="The Wedding of Zhafirah &amp; Ferdi" />
+<meta property="og:description" content="Kamis, 31 Desember 2026 · Akad &amp; Resepsi · Graha Darussalam Cilacap" />
+<meta property="og:image" content="https://zhafirah-ferdi.joyever.id/preview.jpg" />
+<meta property="og:image:secure_url" content="https://zhafirah-ferdi.joyever.id/preview.jpg" />
+<meta property="og:image:width" content="800" />
+<meta property="og:image:height" content="800" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta itemprop="image" content="https://zhafirah-ferdi.joyever.id/preview.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://zhafirah-ferdi.joyever.id/preview.jpg" />
+<link rel="preload" as="image" href="assets/photos/couple.webp" fetchpriority="high" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<!-- max 4 fonts: Playfair Display (couple names; free look-alike of The Seasons) + Lora (text, countdown) + Cinzel (section titles, caps labels) + Amiri (Arabic verse only) -->
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Playfair+Display:ital,wght@0,400;1,400&family=Lora:ital,wght@0,400..700;1,400..700&family=Amiri&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --u: calc(min(100vw, 480px) / 100);   /* 1% of the invitation column (sections' own paddings can't use their own cqw) */
+    --bg: #99846B;        /* = top edge of the painting, so the iPhone bars blend in */
+    --ink: #5A2B24;       /* text, like the preview */
+    --maroon: #6E2A20;    /* gunungan / button */
+    --cream: #FBF7F0;
+    --script: 'Playfair Display', 'Lora', Georgia, serif;   /* couple names */
+    --title: 'Cinzel', Georgia, serif;            /* section titles, caps labels */
+    --sans: 'Lora', Georgia, serif;               /* normal text (name kept so every rule follows) */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  a[x-apple-data-detectors] { color: inherit !important; text-decoration: none !important; font: inherit !important; pointer-events: none; }
+  html, body { min-height: 100dvh; background: var(--bg); }
+
+  /* ---------- cover ---------- */
+  .cover {
+    position: relative; height: 100vh; height: 100lvh; width: min(100%, 480px); margin: 0 auto;
+    /* clip (not hidden): a hidden box can still be scrolled by the browser (focus, overflowing tweens) */
+    overflow: hidden; overflow: clip; background: #D3C4AA;   /* = middle of the sky, shown while images load */
+  }
+  /* 1080x1960 canvas = the preview, scaled as one piece (like background-size: cover) */
+  .stage {
+    position: absolute; left: 50%; top: 50%;
+    width: max(100%, calc(100vh * 1080 / 1960));
+    width: max(100%, calc(100lvh * 1080 / 1960));
+    aspect-ratio: 1080 / 1960;
+    transform: translate(-50%, -50%);
+    container-type: inline-size;
+    --c: 0;
+  }
+  .stage.wait { visibility: hidden; }
+  .cam, .grp { position: absolute; inset: 0; }
+  .grp { pointer-events: none; }
+  .el {
+    position: absolute;
+    left: calc(var(--x) / 1080 * 100%);
+    top: calc(var(--y) / 1960 * 100%);
+    width: calc(var(--w) / 1080 * 100%);
+    will-change: transform, opacity;
+  }
+  .el img, .el canvas { display: block; width: 100%; height: auto; transform-origin: var(--o, 50% 100%); }
+  /* mirrored copies: flipped on an inner box, so GSAP's own scale/rotate on the wrapper never fights it */
+  .fl { transform: scaleX(-1); }
+
+  /* sky: WebGL canvas on top of the still painting (the painting is the fallback) */
+  .sky canvas { position: absolute; inset: 0; height: 100%; }
+
+  /* continuous life: CSS on the <img>, intro motion: GSAP on the wrapper */
+  .sway img { animation: sway var(--d, 5s) ease-in-out var(--dl, 0s) infinite alternate; }
+  @keyframes sway { from { rotate: calc(var(--a, 2deg) * -1); } to { rotate: var(--a, 2deg); } }
+  /* corner canopies: sway from the trunk, only outward, so no gap ever opens at the screen edge */
+  .lean img { animation: lean var(--d, 6s) ease-in-out var(--dl, 0s) infinite alternate; }
+  @keyframes lean { from { rotate: 0deg; } to { rotate: var(--a); } }
+  /* wide flower rows: the wind bends them from the ground instead of turning them */
+  .breeze img { transform-origin: 50% 100%; animation: breeze var(--d, 5s) ease-in-out var(--dl, 0s) infinite alternate; }
+  @keyframes breeze { from { transform: skewX(calc(var(--a, 1.5deg) * -1)); } to { transform: skewX(var(--a, 1.5deg)); } }
+  /* banana: only the leaves, the bare trunk below them is faded out */
+  .banana img { -webkit-mask-image: linear-gradient(#000 63%, transparent 71%); mask-image: linear-gradient(#000 63%, transparent 71%); }
+  .bob img { animation: bob var(--d, 5s) ease-in-out var(--dl, 0s) infinite alternate; }
+  @keyframes bob { from { translate: 0 0; rotate: -1.6deg; } to { translate: 0 -1.1cqw; rotate: 1.6deg; } }
+
+  /* the white haze of the preview: a veil over the whole scene (edge to edge, fading out at the
+     flower bed) with a brighter heart behind the text. The corner canopies sit above it, like the preview */
+  .glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 60% 34% at 50% 36%, rgba(251, 248, 243, .7) 0%, rgba(251, 248, 243, 0) 100%),
+      linear-gradient(rgba(251, 248, 243, .5) 0%, rgba(251, 248, 243, .66) 22%, rgba(251, 248, 243, .66) 66%, rgba(251, 248, 243, .4) 76%, rgba(251, 248, 243, 0) 86%);
+  }
+
+  /* ---------- text ---------- */
+  .txt {
+    position: absolute; left: 50%; transform: translate(-50%, -50%); width: 86%;
+    text-align: center; color: var(--ink); font-family: var(--sans);
+  }
+  .cap { font-family: var(--title); font-weight: 500; font-size: 2.85cqw; letter-spacing: .08em; text-transform: uppercase; line-height: 1.2; }
+  .dear { font-weight: 400; font-size: 2.9cqw; line-height: 1.2; }
+  .guest { font-weight: 700; font-size: 4.3cqw; line-height: 1.15; overflow-wrap: anywhere; margin: .5cqw 0 1.6cqw; }
+  .names {
+    font-family: var(--script); font-weight: 400; line-height: 1.15;
+    font-size: 7cqw; letter-spacing: .01em; color: #4E2420; white-space: nowrap;
+  }
+  .names.big { font-size: 8.8cqw; }
+  .date { font-weight: 400; font-size: 4.1cqw; letter-spacing: .02em; }
+  .gunungan { position: absolute; left: calc(427 / 1080 * 100%); top: calc(549.5 / 1960 * 100%); width: calc(226 / 1080 * 100%); }
+  .gunungan img { display: block; width: 100%; height: auto; transform-origin: 50% 100%; }
+
+  .btn-wrap { position: absolute; left: 50%; top: calc(1258 / 1960 * 100%); transform: translate(-50%, -50%); }
+  .btn {
+    position: relative; display: inline-flex; align-items: center; gap: 1.2cqw; min-height: 8.95cqw; padding: 1cqw 3cqw;
+    border: 1px solid rgba(233, 214, 186, .9); border-radius: 1.34cqw; cursor: pointer; overflow: hidden; white-space: nowrap;
+    background: linear-gradient(180deg, #84382B 0%, #6E2A20 100%);
+    color: #FBF4E8; font: 600 2.24cqw / 1.2 var(--sans); letter-spacing: .18em; text-indent: .18em; text-transform: uppercase;
+    box-shadow: inset 0 0 0 2px rgba(110, 42, 32, .9), inset 0 0 0 3px rgba(233, 214, 186, .35), 0 6px 18px rgba(78, 36, 32, .3);
+    transition: filter .2s ease, scale .2s ease;
+  }
+  .btn::after {   /* soft light sweep so the button invites a tap */
+    content: ''; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%;
+    background: linear-gradient(100deg, transparent, rgba(255, 246, 230, .4), transparent);
+    animation: sweep 3.4s ease-in-out 1.2s infinite;
+  }
+  @keyframes sweep { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { scale: .96; }
+  .btn:focus-visible { outline: 2px solid #E9D6BA; outline-offset: 3px; }
+  .btn svg { width: 1.25em; height: 1.25em; flex: none; }
+
+  /* hidden until the guest taps */
+  .frame, .hero, .cur, .scroll-hint { visibility: hidden; }
+
+  /* photo window in the frame (mask = the frame's inner line, cut at y 955) */
+  .frame .photo {
+    position: absolute; left: calc(127 / 1080 * 100%); top: calc(308 / 1960 * 100%);
+    width: calc(842 / 1080 * 100%); height: calc(723 / 1960 * 100%); overflow: hidden;
+    -webkit-mask: url(assets/cover/photo-mask.png) center / 100% 100% no-repeat; mask: url(assets/cover/photo-mask.png) center / 100% 100% no-repeat;
+  }
+  .frame .photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 96%; transform-origin: 50% 40%; }
+  .frame .pline {
+    position: absolute; left: calc(120 / 1080 * 100%); width: calc(855 / 1080 * 100%);
+    top: calc(1028 / 1960 * 100%); height: calc(7 / 1960 * 100%); background: rgba(110, 70, 65, .85); transform-origin: 50% 50%;
+  }
+
+  /* scroll hint (after opening), like Pavilion 2 */
+  .scroll-hint {
+    position: absolute; left: 50%; top: calc(1498 / 1960 * 100%); transform: translate(-50%, -50%);
+    display: flex; color: var(--ink); padding: 8px; pointer-events: none;
+  }
+  .scroll-hint svg { width: 5.6cqw; height: auto; overflow: visible; }
+  .scroll-hint .dot { animation: dot 2s cubic-bezier(.6, 0, .4, 1) infinite; }
+  .scroll-hint .chev { animation: chev 2s ease-in-out infinite; }
+  .scroll-hint .chev2 { animation-delay: .25s; }
+  @keyframes dot { 0% { transform: translateY(0); opacity: 0; } 20% { opacity: 1; } 70% { transform: translateY(9px); opacity: 0; } 100% { opacity: 0; } }
+  @keyframes chev { 0%, 100% { opacity: .15; transform: translateY(-2px); } 50% { opacity: 1; transform: translateY(1px); } }
+
+  /* foliage "curtain": two dense tree walls that close, then part as the camera flies through */
+  .cur { position: absolute; top: -4%; height: 108%; width: 72%; pointer-events: none; }
+  .cur.l { left: -14%; } .cur.r { right: -14%; }
+  .cur.r .in { scale: -1 1; }
+  .cur .in { position: absolute; inset: 0; }
+  .cur .in::before {   /* deep foliage shade behind the trees, so the wall has no holes */
+    content: ''; position: absolute; inset: 6% 8% 6% 0; border-radius: 0 45% 45% 0;
+    background: radial-gradient(ellipse at 30% 50%, #5C2F2A 0%, #4F3A2C 55%, rgba(79, 58, 44, 0) 75%);
+    filter: blur(18px);
+  }
+  .cur img { position: absolute; display: block; height: auto; }
+
+  /* wayang show on the closed foliage, lit by a warm blencong lamp */
+  .show { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+  .show .lamp { position: absolute; inset: 0; background: radial-gradient(ellipse 62% 40% at 50% 50%, rgba(255, 226, 170, .55) 0%, rgba(214, 150, 92, .25) 45%, rgba(214, 150, 92, 0) 75%); }
+  .show img { position: absolute; display: block; height: auto; filter: drop-shadow(0 1.5cqw 2.5cqw rgba(30, 12, 8, .45)); }
+  /* each puppet fills the stage box; the figures are scaled to the same height (1550 of 1960),
+     body axis on the centre line, so GSAP's xPercent moves both by the same stage width */
+  .pup { position: absolute; inset: 0; }
+  #shL { transform-origin: 54% 95%; }
+  #shR { transform-origin: 50% 95%; }
+  #shL img { left: -17.5%; top: -2.04%; width: 134.7%; }
+  #shR img { left: -36.2%; top: -6.94%; width: 153.2%; }
+  /* gapit: the horn rod behind the puppet, along a line that stays inside the body (no gaps to show
+     through), so it only appears below the feet, held below the screen */
+  .rod {
+    position: absolute; width: 1.8%; margin-left: -.9%; height: 88%; transform-origin: 50% 0;
+    background: linear-gradient(90deg, #2A180E, #B08355 38%, #6B4528 66%, #2A180E); box-shadow: 0 0 .6cqw rgba(20, 8, 4, .5);
+    clip-path: polygon(32% 0, 68% 0, 100% 100%, 0 100%); border-radius: 40% 40% 0 0;
+  }
+  #shL .rod { left: 50.26%; top: 37.4%; }
+  #shR .rod { left: 47.14%; top: 37.9%; rotate: -.36deg; }
+
+  /* mega mendung clouds: a layer over a painted sky, behind everything that stands in front of it */
+  .megas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; overflow: clip; }
+  .megas img { position: absolute; left: 0; top: 0; height: auto; will-change: transform; filter: drop-shadow(0 .4cqw .8cqw rgba(60, 30, 15, .18)); }
+
+  /* butterflies + birds (in front of the scene, behind the curtain) */
+  .fly { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .fly svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+
+  /* ---------- section 2: couple photo, Ar-Rum 21, countdown ---------- */
+  /* portrait 2:3 crop of the landscape photo: the couple stay whole in the middle, only the flower sides are trimmed */
+  .s2 {
+    position: relative; width: min(100%, 480px); aspect-ratio: 2 / 3; margin: 0 auto; overflow: hidden; overflow: clip;
+    display: flex; flex-direction: column; justify-content: space-between; background: #15100E; color: #fff; text-align: center;
+    container-type: inline-size;   /* every size below follows the section width */
+  }
+  .s2[hidden], .s3[hidden], .s4[hidden], .s5[hidden], .s6[hidden], .s7[hidden], .s8[hidden], .s9[hidden] { display: none; }
+  .s2 .ph { position: absolute; inset: 0; }
+  .s2 .ph img { position: absolute; top: 0; left: 50%; height: 90%; width: auto; max-width: none; translate: -50% 0;   /* zoomed out: photo pinned to the top, fades into the dark section below */
+    -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+  /* soft dark veils like the reference: behind the verse at the top, behind the countdown at the bottom */
+  .s2::before, .s2::after { content: ''; position: absolute; left: 0; right: 0; pointer-events: none; z-index: 1; }
+  .s2::before { top: 0; height: 30%; background: linear-gradient(rgba(12, 9, 8, .55), rgba(12, 9, 8, .32) 50%, rgba(12, 9, 8, 0)); }
+  .s2::after { bottom: 0; height: 66%; background: linear-gradient(rgba(12, 9, 8, 0), rgba(12, 9, 8, .38) 30%, rgba(12, 9, 8, .62)); }
+  .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
+  .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
+  .s2 .bot { padding: 0 6cqw 19cqw; }   /* block sits just under the faces */
+  .s2 .ar { font: 400 2cqw / 1.5 'Amiri', serif; direction: rtl; white-space: nowrap; margin-bottom: 1cqw; }
+  .s2 .tr { font: 400 1.95cqw / 1.5 var(--sans); text-align: justify; text-align-last: center; }   /* 4 lines, last one centred */
+  .s2 .src { margin-top: 1cqw; font: 600 1.9cqw / 1 var(--title); letter-spacing: .1em; }
+  /* save-the-date block like the reference: small caps label, hairline, big stacked date, divider, open countdown */
+  .s2 .when { font: 400 9cqw / 1.08 var(--script); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }   /* same face as the couple names, regular weight, soft shadow only */
+  .s2 .when span { display: block; }
+  .s2 .div { display: block; width: 52cqw; height: auto; margin: 3cqw auto 3cqw; opacity: .9; }   /* thin divider, as wide as the countdown */
+  .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5cqw; max-width: 52cqw; margin: 0 auto 4.2cqw; }
+  .cd b { display: block; font: 400 6cqw / 1 var(--sans); font-variant-numeric: tabular-nums; }
+  .cd span { display: block; margin-top: 1cqw; font: 400 2.3cqw / 1.2 var(--sans); letter-spacing: .04em; }
+  .s2 .btn { min-height: 0; padding: 1.6cqw 4.6cqw; gap: 1.4cqw; font-size: 2.4cqw; color: #fff; }  .s2 .btn { text-decoration: none; }
+  /* ---------- section 3: bride & groom ---------- */
+  .s3 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(12 * var(--u)) 0; container-type: inline-size; color: #4A2620; text-align: center; }
+  /* painted landscape stays put behind the card while it scrolls */
+  .s3 .bgw { position: absolute; inset: 0; overflow: hidden; overflow: clip; }
+  .s3 .bgw i { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; overflow: hidden; }
+  /* the painting, its moving sky (canvas) and the mega mendung clouds share the sticky box */
+  .s3 .bgw i > img, .s3 .bgw canvas, .ev .scene > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /* double arch (half-circle top and bottom) outlined in the red-brown border */
+  .s3 .card {
+    position: relative; margin: 0 7cqw; padding: 17cqw 7cqw 22cqw; border: .9cqw solid #7A3D2E; border-radius: 43cqw;
+    background: rgba(250, 245, 238, .8); box-shadow: 0 2cqw 6cqw rgba(60, 30, 20, .18);
+  }
+  /* crown ornament = the gallery's: 62% of a section box inset by the gallery's 6% side padding */
+  .s3 .orn3 { display: block; width: calc((100cqw - 12 * var(--u)) * .62); max-width: 100%; height: auto; margin: 0 auto 4cqw; }
+  .s3 .intro { font: 400 3cqw / 1.6 var(--sans); }
+  .s3 .intro + .intro { margin-top: 3cqw; }
+  .s3 .who { margin-top: 10cqw; }
+  .s3 .ov { position: relative; width: 56cqw; margin: 0 auto 4cqw; aspect-ratio: 722 / 1168; }
+  .s3 .ov > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* the photo sits in the oval opening, under the frame */
+  /* hole of oval.webp, ellipse fitted to the inner stroke: centre (362,592), radii 290x458 px of 722x1168 (reaches the line all round) */
+  .s3 .ov .pic { position: absolute; left: 9.97%; top: 11.47%; width: 80.33%; height: 78.42%; border-radius: 50%; overflow: hidden; background: #E9DFD2; }
+  .s3 .ov .pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; scale: 1.14; transform-origin: 50% 100%; }
+  .s3 .nm { font: 400 11cqw / 1.1 var(--script); color: #5A2219; }
+  .s3 .full { font: 500 4cqw / 1.4 var(--sans); margin-top: 1.5cqw; }
+  .s3 .par { font: 400 3cqw / 1.55 var(--sans); margin-top: 1.5cqw; }
+  .s3 .par small { display: block; font-size: inherit; }   /* parents' names on their own lines, same size as the label */
+  .s3 .ig { display: inline-flex; align-items: center; justify-content: center; gap: 1.6cqw; min-width: 30cqw; min-height: 10.7cqw; margin-top: 4.5cqw; padding: 1.8cqw 6cqw;
+    border-radius: 99px; background: #5E2219; color: #fff; font: 400 3.6cqw / 1 var(--sans); text-decoration: none; transition: filter .2s, scale .2s; }
+  .s3 .ig:hover { filter: brightness(1.12); } .s3 .ig:active { scale: .96; }
+  .s3 .ig:focus-visible { outline: 2px solid #7A3D2E; outline-offset: 3px; }
+  .s3 .ig svg { width: 4cqw; height: 4cqw; }
+  .s3 .amp { font: 400 13cqw / 1 var(--script); color: #7A3D2E; margin: 9cqw 0; }   /* equal gap above and below the '&' */
+  .s3 .amp + .who { margin-top: 0; }
+
+  /* ---------- section 4: akad & resepsi, each in a double pill: the page-1 scene in the outer one,
+     a cream card with a red line in the inner one ---------- */
+  .s4 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(14 * var(--u)) 0 calc(16 * var(--u)); container-type: inline-size; color: #5A2219; text-align: center; }
+  /* fallback colours sit on .bgw, never on the sticky <i>: iPhone Safari would tint its bars with a sticky element's colour */
+  .s4 .bgw { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #1E1711; }
+  .s4 .bgw i { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; overflow: hidden; }
+  /* gallery photos as a slow crossfading slideshow; each one zooms in gently while it shows */
+  .s4 .bgw img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 0; scale: 1;
+    transition: opacity 1.8s ease-in-out, scale 9s linear; will-change: opacity, scale; }
+  .s4 .bgw img.on { opacity: 1; scale: 1.1; }
+  .s4 .bgw i::after { content: ''; position: absolute; inset: 0; background: rgba(22, 12, 8, .22); }
+  @media (prefers-reduced-motion: reduce) { .s4 .bgw img, .s4 .bgw img.on { scale: 1; } }
+  .ev { position: relative; margin: 0 8cqw; padding: 5.2cqw; border-radius: 42cqw; overflow: hidden; isolation: isolate;
+    border: 1px solid rgba(122, 34, 28, .6); box-shadow: 0 3cqw 9cqw rgba(20, 8, 4, .4); }
+  .ev + .ev { margin-top: 12cqw; }
+  .ev .scene { position: absolute; inset: 0; z-index: -1; }
+  .ev .inner { position: relative; padding: 15cqw 7cqw 17cqw; border-radius: 36.8cqw; border: .7cqw solid #7A221C;
+    background: rgba(250, 245, 236, .8); box-shadow: inset 0 0 0 .8cqw rgba(250, 245, 236, .35); }
+  .ev .logo { display: block; width: 17cqw; height: auto; margin: 0 auto 3.4cqw; }
+  .ev h3 { font: 600 7cqw / 1.1 var(--title); color: #7A221C; letter-spacing: .04em; text-transform: uppercase; }
+  .ev .sep { display: flex; align-items: center; gap: 2.4cqw; margin: 3cqw 2cqw 3.4cqw; color: #7A221C; }
+  .ev .sep::before, .ev .sep::after { content: ''; flex: 1; height: 1px; background: currentColor; opacity: .7; }
+  .ev .sep svg { width: 4.2cqw; height: 4.2cqw; }
+  .ev .day { font: 500 3.6cqw / 1.4 var(--sans); letter-spacing: .06em; text-transform: uppercase; }
+  .ev .time { font: 400 3.4cqw / 1.4 var(--sans); }
+  .ev .pin { position: relative; display: block; width: 6cqw; height: 10cqw; margin: 2.4cqw auto 1.6cqw; color: #7A221C; }
+  .ev .pin svg { position: absolute; left: 0; bottom: 1cqw; width: 6cqw; height: 6cqw; transform-origin: 50% 100%; animation: pinHop 1.3s infinite; }
+  .ev .pin::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 3.8cqw; height: 1cqw; margin-left: -1.9cqw; border-radius: 50%;
+    background: rgba(90, 30, 20, .35); animation: pinShadow 1.3s infinite; }
+  @keyframes pinHop {
+    0%, 100% { transform: translateY(0) scale(1.08, .9); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+    12% { transform: translateY(0) scale(.96, 1.06); animation-timing-function: cubic-bezier(.2, .8, .4, 1); }
+    45% { transform: translateY(-42%) scale(1); animation-timing-function: cubic-bezier(.6, 0, .8, .2); }
+    82% { transform: translateY(0) scale(1.06, .92); }
+    90% { transform: translateY(-6%) scale(1); }
+  }
+  @keyframes pinShadow { 0%, 12%, 82%, 100% { transform: scale(1); opacity: 1; } 45% { transform: scale(.55); opacity: .45; } 90% { transform: scale(.9); } }
+  .ev .place { font: 600 3.4cqw / 1.4 var(--title); letter-spacing: .06em; text-transform: uppercase; }
+  .ev .addr { margin-top: 1.6cqw; font: 400 3cqw / 1.6 var(--sans); }
+  .ev .map { display: inline-flex; align-items: center; justify-content: center; gap: 1.6cqw; min-height: 10.7cqw; margin-top: 4.5cqw; padding: 1.8cqw 5.4cqw;
+    border-radius: 99px; background: #7A221C; color: #fff; font: 400 3.4cqw / 1 var(--sans); text-decoration: none; transition: filter .2s, scale .2s; }
+  .ev .map:hover { filter: brightness(1.12); } .ev .map:active { scale: .96; }
+  .ev .map:focus-visible { outline: 2px solid #7A221C; outline-offset: 3px; }
+  .ev .map svg { width: 3.8cqw; height: 3.8cqw; }
+
+  /* ---------- section 5: gallery on cream damask; 2-column grid mixing landscape / portrait / one tall
+     portrait beside two landscapes; the first photo is always landscape (arched top) ---------- */
+  .s5 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(11 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); container-type: inline-size; text-align: center; color: #5A2219;
+    background: #EFE3CF url(assets/gallery/damask.webp) 50% 0 / 100% auto repeat-y; }
+  .s5 .orn5 { display: block; width: 62cqw; height: auto; margin: 0 auto 4cqw; }
+  .s5 h2 { font: 600 8.2cqw / 1.1 var(--title); color: #7A221C; letter-spacing: .06em; text-transform: uppercase; }
+  .s5 .gs { max-width: 72cqw; margin: 2.6cqw auto 8cqw; font: 400 3.2cqw / 1.6 var(--sans); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6cqw; }
+  .grid figure { position: relative; margin: 0; overflow: hidden; border-radius: 2.4cqw; background: #D9C8AE; box-shadow: 0 1.6cqw 4cqw rgba(90, 40, 20, .22); cursor: zoom-in; }
+  .grid figure:focus-visible { outline: 2px solid #7A221C; outline-offset: 2px; }
+  /* whole photos, framed per cell by --f (vertical focus) so the faces stay in */
+  .grid img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% var(--f, 30%); scale: var(--z, 1); transform-origin: 50% 100%; transition: filter .3s; }
+  .grid figure:active img { filter: brightness(.85); }
+  .grid .l { grid-column: span 2; aspect-ratio: 3 / 2; }
+  .grid .l:first-child { aspect-ratio: 4 / 3; }
+  .grid .p { aspect-ratio: 2 / 3; }
+  .grid .h { aspect-ratio: 4 / 3; }
+  .grid .t { grid-row: span 2; }
+
+  /* ---------- section 6: love story over the whole page-1 picture; a vertical timeline with a heart per
+     chapter, each chapter a polaroid card (photo, year, title, story), arriving from alternate sides ---------- */
+  .s6 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(11 * var(--u)) 0 calc(16 * var(--u)); container-type: inline-size; color: #4A2620;
+    overflow-x: clip; }   /* cards slide in from the sides: never a sideways scroll (clip keeps the sticky background) */
+  .s6 .bgw, .s8 .bgw { position: absolute; inset: 0; overflow: hidden; overflow: clip; background: #8FA6B5; }
+  .s6 .bgw i, .s8 .bgw i { position: sticky; top: 0; display: block; height: 100vh; height: 100lvh; overflow: hidden; }
+  .s6 .bgw i::after, .s8 .bgw i::after { content: ''; position: absolute; inset: 0; background: rgba(22, 10, 6, .38); }   /* dims page 1 so the cards read */
+  .s6 .head { position: relative; margin: 0 10cqw; text-align: center; }
+  .s6 .head img { display: block; width: calc((100cqw - 12 * var(--u)) * .62); height: auto; margin: 0 auto 4cqw; filter: brightness(0) invert(.94) sepia(.3) drop-shadow(0 1px 4px rgba(0, 0, 0, .4)); }
+  .s6 h2 { font: 600 8.6cqw / 1.1 var(--title); color: #FBF3E6; letter-spacing: .08em; text-transform: uppercase; text-shadow: 0 2px 12px rgba(0, 0, 0, .5); }
+  .story { position: relative; margin-top: 10cqw; }
+  .st { position: relative; padding: 0 13cqw; }   /* card centred; the rail runs in the left margin */
+  .st + .st { margin-top: 10cqw; }
+  /* twin gold rails with beads, checkpoint to checkpoint: none below the last one */
+  .st:not(:last-child)::before { content: ''; position: absolute; left: 6.5cqw; top: 4.5cqw; bottom: -14.5cqw; width: 2.6cqw; margin-left: -1.3cqw;
+    background: radial-gradient(circle, #F1D89E 0 .55cqw, transparent .65cqw) 50% 0 / 2.6cqw 3.4cqw repeat-y,
+      linear-gradient(90deg, transparent .25cqw, #E2C27F .25cqw .5cqw, transparent .5cqw 2.1cqw, #E2C27F 2.1cqw 2.35cqw, transparent 2.35cqw);
+    filter: drop-shadow(0 0 2px rgba(30, 12, 6, .55)); }
+  .st .hrt { position: absolute; z-index: 2; left: 6.5cqw; top: 1cqw; display: grid; place-items: center; width: 7cqw; height: 7cqw; margin-left: -3.5cqw; rotate: 45deg; border-radius: 1.2cqw;
+    background: #FBF8F2; border: .5cqw solid #C9A262; box-shadow: 0 .6cqw 2cqw rgba(30, 10, 5, .4); }
+  .st .hrt img { width: 3.4cqw; height: auto; rotate: -45deg; }  .pol { margin: 0; padding: 2.8cqw 2.8cqw 5cqw; background: #FDFBF6; box-shadow: 0 2.4cqw 6cqw rgba(30, 12, 6, .38); }
+  .pol img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: 50% var(--f, 25%); }
+  .pol figcaption { padding: 4.4cqw 1.6cqw 0; text-align: center; }
+  .pol b { display: block; font: 600 5.8cqw / 1.2 var(--script); color: #7A221C; }
+  .pol b em { font-style: normal; font-weight: 400; color: #A0644E; }
+  .pol p { margin-top: 2.4cqw; font: 400 3.2cqw / 1.7 var(--sans); color: #4A2620; }
+  .pol p + p { margin-top: 1.6cqw; }
+  /* cards come in from alternate sides, swinging straight */
+  [data-rv="polL"] { transform: translateX(-30%) rotate(-6deg); }
+  [data-rv="polR"] { transform: translateX(30%) rotate(6deg); }
+
+  /* ---------- section 7: RSVP on the gallery damask; a batik-banded card (name locked to the link,
+     attendance radios, event + guests dropdowns, message with counter, locked confirm button) + wishes ---------- */
+  .s7 { position: relative; width: min(100%, 480px); margin: 0 auto; container-type: inline-size; text-align: center; color: #5A2219;
+    background: #EFE3CF url(assets/gallery/damask.webp) 50% 0 / 100% auto repeat-y; }
+  .s7 { padding: calc(11 * var(--u)) calc(6 * var(--u)) calc(16 * var(--u)); }
+  .s7 h2 { font: 600 8.2cqw / 1.1 var(--title); color: #7A221C; letter-spacing: .1em; }
+  .s7 .orn5 { display: block; width: 62cqw; height: auto; margin: 0 auto 4cqw; }
+  .s7 .lead { max-width: 88cqw; margin: 2.6cqw auto 7cqw; font: 400 3.2cqw / 1.6 var(--sans); text-wrap: balance; }
+  /* card: batik bands top and bottom, maroon sides, a fine gold line inside */
+  .rv-card { position: relative; padding: 14cqw 6.4cqw 13cqw; text-align: left; color: #FBF3E6; background: linear-gradient(170deg, #84261F, #6B1A14 60%, #571410);
+    border-left: .8cqw solid #4A100C; border-right: .8cqw solid #4A100C; box-shadow: 0 3cqw 8cqw rgba(90, 30, 15, .35); }
+  .rv-card::before, .rv-card::after { content: ''; position: absolute; left: -.8cqw; right: -.8cqw; height: 6cqw;
+    background: url(assets/ornament/batik-strip.webp) 50% 50% / auto 100% repeat-x; }
+  .rv-card::before { top: 0; } .rv-card::after { bottom: 0; }
+  .rv-card .gold { position: absolute; inset: 8cqw 2.2cqw; border: 1px solid rgba(233, 201, 143, .55); pointer-events: none; }
+  .rv-card .gold::before, .rv-card .gold::after { content: ''; position: absolute; left: 50%; width: 3cqw; height: 3cqw; margin-left: -1.5cqw; rotate: 45deg; background: #C9A262; }
+  .rv-card .gold::before { top: -1.5cqw; } .rv-card .gold::after { bottom: -1.5cqw; }
+  .fg { margin-bottom: 5.4cqw; border: 0; padding: 0; min-width: 0; }
+  .rl { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2cqw; font: 600 3.3cqw / 1.3 var(--sans); color: #FBEFD9; }
+  .rl small { font: 400 2.6cqw var(--sans); color: rgba(251, 239, 217, .7); }
+  .rv-in, .rv-sel, .rv-ta { width: 100%; padding: 3.2cqw 3.8cqw; border: 1.5px solid rgba(233, 201, 143, .45); border-radius: 2.4cqw; background: #FFF9F0; font: 400 3.5cqw / 1.4 var(--sans); color: #4A2620; outline: none;
+    transition: border-color .2s, box-shadow .2s; }
+  .rv-in:read-only { background: #EADBC6; color: #6E4A3C; cursor: not-allowed; }
+  .rv-sel { appearance: none; -webkit-appearance: none; padding-right: 10cqw; cursor: pointer;
+    background: #FFF9F0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237A221C' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right 3.4cqw center / 4cqw no-repeat; }
+  .rv-ta { min-height: 26cqw; resize: vertical; }
+  .rv-sel:focus-visible, .rv-ta:focus { border-color: #E9C98F; box-shadow: 0 0 0 3px rgba(233, 201, 143, .35); }
+  .hint { margin-top: 1.4cqw; font: 400 2.7cqw / 1.45 var(--sans); color: rgba(251, 239, 217, .72); }
+  /* attendance: a column of round radios */
+  .rads { display: grid; gap: 1cqw; }
+  .rad { display: flex; align-items: center; gap: 3cqw; min-height: 11cqw; padding: 0 1cqw; border-radius: 2.4cqw; font: 400 3.4cqw / 1.2 var(--sans); cursor: pointer; transition: background .2s; }
+  .rad:active { background: rgba(255, 255, 255, .07); }
+  .rad input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 5.4cqw; height: 5.4cqw; margin: 0; border: 1.5px solid rgba(251, 239, 217, .65); border-radius: 50%; background: transparent; cursor: pointer; transition: border-color .2s; }
+  .rad input::after { content: ''; width: 2.8cqw; height: 2.8cqw; border-radius: 50%; background: #E9C98F; scale: 0; transition: scale .25s cubic-bezier(.3, 1.6, .5, 1); }
+  .rad input:checked { border-color: #E9C98F; }
+  .rad input:checked::after { scale: 1; }
+  .rad input:focus-visible { outline: 2px solid #C9A262; outline-offset: 2px; }
+  /* event + guests fold away for "Tidak Dapat Hadir" */
+  .more { display: grid; grid-template-rows: 1fr; transition: grid-template-rows .4s ease, opacity .3s; }
+  .more > div { overflow: hidden; }
+  .more.off { grid-template-rows: 0fr; opacity: 0; }
+  .evbox { padding: 4cqw 4cqw 4.4cqw; border: 1px dashed rgba(233, 201, 143, .55); border-radius: 3cqw; background: rgba(0, 0, 0, .14); }
+  .send { display: flex; align-items: center; justify-content: center; gap: 2cqw; width: 100%; min-height: 12cqw; margin-top: 1cqw; border: 0; border-radius: 99px;
+    background: #E9C98F; color: #5A1813; font: 600 3.2cqw / 1 var(--title); letter-spacing: .1em; }
+  .send svg { width: 4cqw; height: 4cqw; }
+  .send:disabled { background: rgba(251, 239, 217, .22); color: rgba(251, 239, 217, .8); cursor: not-allowed; }
+  /* wishes */
+  .wishes { margin-top: 9cqw; text-align: left; }
+  .wishes h3 { margin-bottom: 4cqw; text-align: center; font: 600 5.6cqw / 1.2 var(--script); color: #7A221C; }
+  /* seamless list: no box, edges fade into the damask */
+  .wl { display: flex; flex-direction: column; gap: 3cqw; max-height: 92cqw; overflow-y: auto; overscroll-behavior: contain; scroll-behavior: smooth; padding: 5cqw 1.6cqw 9cqw 1cqw;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 44px), transparent 100%); mask-image: linear-gradient(to bottom, transparent 0, #000 28px, #000 calc(100% - 44px), transparent 100%);
+    scrollbar-width: thin; scrollbar-color: rgba(122, 34, 28, .4) transparent; }
+  .wl::-webkit-scrollbar { width: 3px; } .wl::-webkit-scrollbar-thumb { background: rgba(122, 34, 28, .4); border-radius: 3px; }
+  .wl .empty { padding: 6cqw 0; text-align: center; font: italic 400 3.2cqw / 1.6 var(--sans); color: #8A5A4A; }
+  /* attended events: square checkboxes in the radios' style */
+  .chk { display: flex; align-items: center; gap: 3cqw; min-height: 10cqw; font: 400 3.3cqw / 1.3 var(--sans); cursor: pointer; }
+  .chk input { appearance: none; -webkit-appearance: none; flex: none; display: grid; place-items: center; width: 5cqw; height: 5cqw; margin: 0; border: 1.5px solid rgba(251, 239, 217, .65); border-radius: 1cqw; cursor: pointer; }
+  .chk input::after { content: ''; width: 1.4cqw; height: 2.6cqw; margin-top: -.5cqw; border: solid #5A1813; border-width: 0 .6cqw .6cqw 0; rotate: 45deg; scale: 0; transition: scale .2s; }
+  .chk input:checked { background: #E9C98F; border-color: #E9C98F; }
+  .chk input:checked::after { scale: 1; }
+  .chk input:disabled { cursor: default; }
+  .chk input:focus-visible { outline: 2px solid #C9A262; outline-offset: 2px; }
+  .chk[hidden] { display: none; }
+  .rv-in.grp { background: #FFF9F0; color: #4A2620; cursor: text; }
+  .vip { display: inline-block; margin-left: .5em; padding: .15em .6em; border-radius: 99px; background: #6E2A20; color: #F6E3B8; font: 600 .45em / 1.4 var(--title); letter-spacing: .12em; vertical-align: middle; }
+  .toast { position: fixed; left: 50%; bottom: calc(env(safe-area-inset-bottom, 0px) + 24px); z-index: 90; max-width: min(90vw, 400px); padding: 12px 18px; border-radius: 12px; background: #3E1410; color: #FBF3E6;
+    font: 400 13px / 1.45 'Lora', Georgia, serif; text-align: center; box-shadow: 0 8px 24px rgba(0, 0, 0, .3); translate: -50% 20px; opacity: 0; pointer-events: none; transition: opacity .3s, translate .3s; }
+  .toast.on { opacity: 1; translate: -50% 0; }
+  .wi { flex: none; padding: 3.8cqw 4.4cqw; border-left: .8cqw solid #7A221C; border-radius: 1cqw 3cqw 3cqw 1cqw; background: #FFFCF6; box-shadow: 0 1.2cqw 3cqw rgba(90, 40, 20, .12); }
+  .wi { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 2.4cqw; }   /* name, then its date + time on the same line */
+  .wi b { font: 600 3.3cqw / 1.3 var(--sans); color: #7A221C; }
+  .wi small { font: 400 2.4cqw / 1.3 var(--sans); color: #9A7A6A; white-space: nowrap; }
+  .wi p { flex-basis: 100%; margin-top: 1.6cqw; font: 400 3.1cqw / 1.6 var(--sans); }
+
+  /* ---------- section 8: wedding gift over a couple photo, in the akad / resepsi double pill:
+     bank cards with a copy button, then the physical-gift note with a WhatsApp button ---------- */
+  .s8 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(14 * var(--u)) 0 calc(16 * var(--u)); container-type: inline-size; color: #5A2219; text-align: center; }
+  .gift .inner { padding-left: 6cqw; padding-right: 6cqw; }
+  .gift .note { margin: 0 1cqw 5cqw; font: 400 3cqw / 1.65 var(--sans); }
+  .bank { position: relative; overflow: hidden; width: 54cqw; margin: 0 auto; padding: 3.4cqw 3.8cqw 3.2cqw; border-radius: 3cqw; text-align: left; color: #FBF1E2;
+    background: linear-gradient(135deg, #9A2E25, #6B1A14 55%, #4A100C); box-shadow: 0 1.6cqw 4cqw rgba(74, 16, 12, .35); }
+  .bank + .bank { margin-top: 3.4cqw; }
+  .bank::before { content: ''; position: absolute; right: -12cqw; top: -12cqw; width: 30cqw; height: 30cqw; border-radius: 50%; border: 1px solid rgba(233, 201, 143, .25);
+    box-shadow: 0 0 0 3.4cqw rgba(233, 201, 143, .06); }   /* soft gold rings */
+  .bank .top { display: flex; align-items: center; justify-content: space-between; }
+  .bank .chip { width: 7cqw; height: auto; }
+  .bank .nm-b { font: 700 3.3cqw / 1 var(--title); letter-spacing: .12em; color: #E9C98F; }
+  .bank .no { margin-top: 3.6cqw; font: 500 3.8cqw / 1 var(--sans); letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+  .bank .no a { color: inherit !important; text-decoration: none !important; pointer-events: none; }   /* a phone browser that still auto-links the number keeps it plain text */
+  .bank .own { display: flex; align-items: flex-end; justify-content: space-between; gap: 2cqw; margin-top: 2.4cqw; }
+  .bank .own > span { font: 400 2.3cqw / 1.35 var(--sans); color: rgba(251, 241, 226, .85); }
+  .bank .own > span b { display: block; font: 600 2.6cqw / 1.3 var(--sans); color: #FBF1E2; }
+  .cp { display: inline-flex; flex: none; align-items: center; gap: 1cqw; min-height: 8cqw; padding: 0 2.8cqw; border: 0; border-radius: 99px; background: #FBF1E2; color: #7A221C;
+    font: 600 2.4cqw / 1 var(--sans); cursor: pointer; transition: transform .15s, background .3s; }
+  .cp:active { transform: scale(.95); }
+  .cp svg { width: 3cqw; height: 3cqw; }
+  .cp.ok { background: #E9C98F; }
+  .gift .orn { display: flex; align-items: center; gap: 2.4cqw; margin: 7cqw 4cqw 5cqw; color: #C9A262; }
+  .gift .orn::before, .gift .orn::after { content: ''; flex: 1; height: 1px; background: currentColor; }
+  .gift .orn i { width: 2.4cqw; height: 2.4cqw; rotate: 45deg; background: currentColor; }
+  .gift h4 { font: 600 4.4cqw / 1.2 var(--title); letter-spacing: .06em; color: #7A221C; }
+  .gift .kado { margin: 2.4cqw 1cqw 4.4cqw; font: 400 3cqw / 1.65 var(--sans); }
+  .wa { display: inline-flex; align-items: center; gap: 2cqw; min-height: 11cqw; padding: 0 6cqw; border-radius: 99px; background: #7A221C; color: #FBF3E6; text-decoration: none;
+    font: 600 3.2cqw / 1 var(--sans); box-shadow: 0 1.4cqw 3.4cqw rgba(122, 34, 28, .3); transition: filter .2s, scale .15s; }
+  .wa:hover { filter: brightness(1.12); } .wa:active { scale: .96; }
+  .wa svg { width: 4.6cqw; height: 4.6cqw; }
+  .cp { min-width: 44px; touch-action: manipulation; position: relative; z-index: 2; }
+
+  /* ---------- section 9: closing on the gallery damask: couple photo in an arch,
+     a closing message, the names ---------- */
+  .s9 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(16 * var(--u)) calc(7 * var(--u)) calc(20 * var(--u)); container-type: inline-size; color: #4A2620; text-align: center;
+    background: #EFE3CF url(assets/gallery/damask.webp) 50% 0 / 100% auto repeat-y; }
+  .s9 .arch { width: 82cqw; aspect-ratio: 3 / 4; margin: 0 auto; overflow: hidden; border: 1.6cqw solid #6B3A24; border-radius: 41cqw 41cqw 0 0; background: #6B3A24;
+    box-shadow: 0 0 0 1px rgba(201, 162, 98, .6), 0 3cqw 8cqw rgba(70, 35, 20, .28); }
+  .s9 .arch img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; scale: 1.2; transform-origin: 50% 100%; }
+  .s9 .msg { margin-top: 13cqw; font: 400 3.5cqw / 1.75 var(--sans); }
+  .s9 .msg + .msg { margin-top: 5cqw; }
+  .s9 .one { white-space: nowrap; }
+  .s9 .fin { margin-top: 4cqw; font: 600 8.8cqw / 1.1 var(--script); letter-spacing: .04em; text-transform: uppercase; color: #7A221C; }
+
+  /* ---------- footer: made by Joyever on the gallery damask ---------- */
+  .s10 { position: relative; width: min(100%, 480px); margin: 0 auto; padding: calc(8 * var(--u)) calc(7 * var(--u)) calc(env(safe-area-inset-bottom, 0px) + calc(9 * var(--u))); container-type: inline-size; text-align: center;
+    color: #5A2E1E; background: #EFE3CF url(assets/gallery/damask.webp) 50% 0 / 100% auto repeat-y; }
+  .s10 .mk { font: 400 4.2cqw / 1.7 var(--sans); }
+  .s10 .mk b { font-weight: 700; }
+  .soc { display: flex; justify-content: center; gap: 5cqw; margin-top: 4cqw; }
+  .soc a { display: grid; place-items: center; width: 13.4cqw; height: 13.4cqw; border-radius: 50%; color: #FFF8EE; background: #5A2E1E; box-shadow: 0 1cqw 3cqw rgba(90, 46, 30, .3); transition: transform .2s, background .2s; }
+  .soc a:hover { background: #7A221C; } .soc a:active { transform: scale(.94); }
+  .soc svg { width: 6.2cqw; height: 6.2cqw; }
+
+  /* ---------- gallery lightbox: big photo, prev / next, counter, thumbnail strip of the whole album ---------- */
+  .lb { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    padding: calc(env(safe-area-inset-top, 0px) + 56px) 0 calc(env(safe-area-inset-bottom, 0px) + 16px); background: rgba(18, 11, 9, .95);
+    opacity: 0; transition: opacity .35s ease; }
+  .lb[hidden] { display: none; }
+  .lb.on { opacity: 1; }
+  .lb-main { position: relative; display: flex; align-items: center; justify-content: center; width: min(100%, 480px); flex: 1; min-height: 0; padding: 0 14px; }
+  .lb-main img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5); transition: opacity .25s ease, transform .35s cubic-bezier(.2, .7, .2, 1); }
+  .lb-main img.swap { opacity: 0; transform: scale(.97); }
+  .lb button { display: grid; place-items: center; border: 0; color: #FBF3E6; background: rgba(122, 34, 28, .82); border-radius: 50%; cursor: pointer; }
+  .lb button svg { width: 22px; height: 22px; }
+  .lb-x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 10px); right: 12px; width: 40px; height: 40px; }
+  .lb-prev, .lb-next { position: absolute; top: 50%; width: 44px; height: 44px; margin-top: -22px; }
+  .lb-prev { left: 8px; } .lb-next { right: 8px; }
+  .lb-n { color: #E9DCC6; font: 400 13px / 1 var(--title); letter-spacing: .2em; }
+  .lb-th { display: flex; gap: 8px; width: min(100%, 480px); padding: 2px 14px 4px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+  .lb-th::-webkit-scrollbar { display: none; }
+  .lb-th button { flex: 0 0 auto; width: 52px; height: 70px; padding: 0; border-radius: 6px; overflow: hidden; background: #2A1A14; opacity: .45; outline: 2px solid transparent; outline-offset: 1px; transition: opacity .25s, outline-color .25s; }
+  .lb-th button.cur { opacity: 1; outline-color: #D9B77E; }
+  .lb-th img { width: 100%; height: 100%; object-fit: cover; }
+  /* batik band on the seam between two sections (half over each) */
+  .strip { position: relative; z-index: 6; width: min(100%, 480px); height: min(10 * var(--u), 46px); margin: calc(min(10 * var(--u), 46px) / -2) auto;
+    background: url(assets/ornament/batik-strip.webp) 50% 50% / auto 100% repeat-x; box-shadow: 0 1px 4px rgba(40, 15, 10, .35); }
+  .strip[hidden] { display: none; }
+  .cover + .strip { margin-top: 0; }   /* never over page 1's front roses */
+
+  /* ---------- scroll reveals: each kind of element arrives its own way (the kind is picked in JS) ----------
+     rise   text: lifts and comes into focus            ink    titles & names: letters gather out of a blur
+     unfold ornaments: open from the centre line        bloom  framed photos: grow out of a soft blur, a slight turn
+     pop    buttons, countdown: small spring up         spin   the '&': turns in
+     twirl  gunungan logos: turn like a dalang spins the gunungan */
+  [data-rv] { opacity: 0; transition: opacity 1s ease, transform 1.2s cubic-bezier(.2, .7, .2, 1), filter 1.1s ease,
+    clip-path 1.3s cubic-bezier(.65, 0, .35, 1), letter-spacing 1.4s cubic-bezier(.2, .7, .2, 1); }
+  [data-rv="rise"] { transform: translateY(18px); filter: blur(4px); }
+  [data-rv="ink"] { filter: blur(8px); letter-spacing: .28em; }
+  [data-rv="unfold"] { clip-path: inset(0 50% 0 50%); opacity: .2; }
+  [data-rv="bloom"] { transform: scale(.86) rotate(-3deg); filter: blur(6px); }
+  [data-rv="pop"] { transform: scale(.72); transition: opacity .6s ease, transform .85s cubic-bezier(.34, 1.56, .64, 1); }   /* springs past 1, settles */
+  [data-rv="spin"] { transform: rotate(-120deg) scale(.4); }
+  [data-rv="twirl"] { transform: perspective(600px) rotateY(-540deg) scale(.6); transition: opacity .8s ease, transform 1.8s cubic-bezier(.2, .7, .2, 1); }
+  [data-rv="card"] { transform: translateY(40px) scale(.97); }
+  [data-rv].in { opacity: 1; transform: none; filter: none; }
+  [data-rv="unfold"].in { clip-path: inset(0); }
+  [data-rv="ink"].in { letter-spacing: normal; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sway img, .lean img, .bob img, .breeze img, .btn::after, .scroll-hint *, .mus svg, .mus .nt b, .mus::after { animation: none; }
+    [data-rv] { opacity: 1; transform: none; filter: none; clip-path: none; scale: 1; transition: none; }
+    [data-rv] img { opacity: 1; filter: none; transition: none; }
+    .pin svg { animation: none; }
+  }
+
+  /* ---------- music: round vinyl button at the column's bottom-left (shown once opened), notes float up while playing.
+     Light gold disc with a white rim and a dark halo: reads on the dark flowers, the cream damask and the photos alike.
+     Placed from the column's own left edge (the column is centred up to 480px wide), so it never sits beside it ---------- */
+  .mus { position: fixed; z-index: 60; left: calc(max(0px, (100% - 480px) / 2) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); }
+  .mus[hidden] { display: none; }
+  .mus button { display: grid; place-items: center; width: 50px; height: 50px; border: 2px solid #fff; border-radius: 50%; cursor: pointer;
+    color: #7A221C; background: radial-gradient(circle at 35% 30%, #FFF3D6, #EBC983 70%, #D8AE62);
+    box-shadow: 0 0 0 3px rgba(122, 34, 28, .7), 0 6px 18px rgba(0, 0, 0, .5); transition: transform .2s, box-shadow .2s; }
+  .mus button:hover { box-shadow: 0 0 0 3px rgba(122, 34, 28, .9), 0 6px 22px rgba(0, 0, 0, .6); }
+  .mus button:active { transform: scale(.94); }
+  .mus button:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+  .mus svg { width: 30px; height: 30px; }
+  .mus.on svg { animation: vinyl 5s linear infinite; }
+  @keyframes vinyl { to { transform: rotate(360deg); } }
+  /* while playing: a soft ring keeps pulsing out of the button */
+  .mus::after { content: ''; position: absolute; left: 0; bottom: 0; width: 50px; height: 50px; border-radius: 50%; border: 2px solid #EBC983; opacity: 0; pointer-events: none; }
+  .mus.on::after { animation: ring 2.4s ease-out infinite; }
+  @keyframes ring { from { opacity: .9; transform: scale(1); } to { opacity: 0; transform: scale(1.6); } }
+  .mus .nt { position: absolute; left: 50%; top: -12px; width: 50px; height: 50px; margin-left: -25px; pointer-events: none; }
+  .mus .nt b { position: absolute; left: var(--l); opacity: 0; font: 600 var(--s) / 1 var(--script); color: #FFF3D6; text-shadow: 0 0 3px #5A1813, 0 1px 6px rgba(0, 0, 0, .9); }
+  .mus.on .nt b { animation: note var(--d) ease-out var(--dl) infinite; }
+  @keyframes note { 0% { opacity: 0; transform: scale(.6); } 20% { opacity: .95; } 80% { opacity: .85; }
+    100% { opacity: 0; transform: translate(var(--x), -50px) scale(1.1) rotate(var(--r)); } }
+
+  /* ---------- desktop (>=1024px): a still cover on the left, the invitation as a column on the right.
+     The page itself still scrolls (sticky backgrounds, reveals and the page-1 copies all follow the window) ---------- */
+  .dk { display: none; }
+  @media (min-width: 1024px) {
+    :root { --col: min(480px, 40vw, calc(100dvh * 9 / 16)); --u: calc(var(--col) / 100); }
+    body { padding-left: calc(100% - var(--col)); }
+    .dk { display: block; position: fixed; inset: 0 auto 0 0; z-index: 50; width: calc(100% - var(--col)); overflow: hidden; background: #120C09; color: #fff; user-select: none; }
+    .dk > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
+    .dk::before, .dk::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+    .dk::before { background: rgba(0, 0, 0, .35); }
+    .dk::after { background: linear-gradient(to top, rgba(0, 0, 0, .8), transparent 50%, rgba(0, 0, 0, .2)); }
+    .dk-top, .dk-txt { position: absolute; z-index: 1; left: 64px; text-shadow: 0 1px 6px rgba(0, 0, 0, .6); }
+    .dk-top { top: 40px; right: 64px; display: flex; justify-content: space-between; font: 500 13px / 1 var(--title); letter-spacing: .25em; color: rgba(255, 255, 255, .8); }
+    .dk-txt { bottom: 40px; max-width: 50vw; }
+    .dk-of { margin-bottom: 12px; font: 600 12px / 1.2 var(--title); letter-spacing: .32em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+    .dk-nm { margin-bottom: 28px; font: 400 clamp(64px, 6.2vw, 110px) / 1.02 var(--script); text-wrap: balance; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+    .dk-nm span { font-size: .9em; }
+    .dk-meta { display: flex; align-items: center; gap: 12px; font: 400 clamp(13px, 1.05vw, 16px) / 1.4 var(--sans); letter-spacing: .15em; text-transform: uppercase; color: rgba(255, 255, 255, .8); }
+    .dk-meta i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .4); }
+    .mus { left: calc(100% - var(--col) + 14px); }   /* stays on the invitation column */
+  }
+  @media (min-width: 1280px) {
+    .dk-top { font-size: 14px; }
+    .dk-txt { bottom: 56px; }
+    .dk-of { font-size: 13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- desktop only: still cover on the left (the invitation column sits on the right) -->
+<aside class="dk" aria-hidden="true">
+  <img src="assets/gallery/g3.webp" alt="" loading="lazy" />   <!-- lazy: never fetched on phones (hidden) -->
+  <div class="dk-top"><span>31/12</span><span>2026</span></div>
+  <div class="dk-txt">
+    <p class="dk-of">The Wedding of</p>
+    <p class="dk-nm">Zhafirah <span>&amp;</span> Ferdi</p>
+    <p class="dk-meta"><span>Kamis, 31 Desember 2026</span><i></i><span>Graha Darussalam Cilacap</span></p>
+  </div>
+</aside>
+
+<section class="cover" id="cover" aria-label="Undangan Zhafirah &amp; Ferdi">
+  <div class="stage wait" id="stage">
+    <div class="cam" id="cam">
+      <!-- L1: sky painting (clouds drift on the canvas) -->
+      <div class="el sky" data-s="bg" style="--x:0;--y:0;--w:1080"><img id="bgImg" src="assets/cover/bg.webp" alt="" /><canvas id="sky" aria-hidden="true"></canvas></div>
+      <!-- mega mendung clouds sail over the painted sky, behind trees, house and frame -->
+      <div class="megas" id="megaCover" aria-hidden="true"></div>
+      <!-- birds: just above the sky painting, behind trees, house and frame, so they only cross open sky -->
+      <div class="fly" id="fly" aria-hidden="true"></div>
+
+      <!-- L2: trees, each one enters on its own. Centre oaks stand behind the house; the corner
+           canopies come after the red oaks + bananas, which cover the gaps cut out of them -->
+      <div class="el sway" data-tr="gc" style="--x:98;--y:806;--w:553;--a:1deg;--d:6.4s"><img src="assets/cover/pohon-hijau.webp" alt="" /></div>
+      <div class="el sway" data-tr="gr" style="--x:460;--y:896;--w:553;--a:1deg;--d:7s"><img src="assets/cover/pohon-hijau.webp" alt="" /></div>
+      <div class="el sway" data-tr="rl" style="--x:-178;--y:934;--w:601;--a:1.1deg;--d:6s"><img src="assets/cover/pohon-merah.webp" alt="" /></div>
+      <div class="el sway" data-tr="rr" style="--x:680;--y:908;--w:601;--a:1.1deg;--d:6.6s"><img src="assets/cover/pohon-merah.webp" alt="" /></div>
+      <div class="el sway banana" data-tr="bl" style="--x:-350;--y:604;--w:613;--o:60% 100%;--a:2.2deg;--d:4.8s"><div class="fl"><img src="assets/cover/pisang.webp" alt="" /></div></div>
+      <div class="el sway banana" data-tr="br" style="--x:828;--y:656;--w:586;--o:60% 100%;--a:2.2deg;--d:5.3s"><img src="assets/cover/pisang.webp" alt="" /></div>
+
+      <!-- L3: joglo house, janur -->
+      <div class="el" data-s="house" style="--x:-57;--y:1095;--w:1187"><img src="assets/cover/rumah.webp" alt="" /></div>
+      <div class="el sway" data-j="l" style="--x:-100;--y:1110;--w:637;--o:8% 100%;--a:2deg;--d:3.4s"><img src="assets/cover/janur-l.webp" alt="" /></div>
+      <div class="el sway" data-j="r" style="--x:537;--y:1110;--w:638;--o:92% 100%;--a:2deg;--d:3.7s;--dl:-2s"><img src="assets/cover/janur-r.webp" alt="" /></div>
+
+      <!-- light behind the cover text -->
+      <div class="glow" id="glow" aria-hidden="true"></div>
+      <!-- corner canopies: above the haze (crisp, like the preview) -->
+      <div class="el lean" data-tr="cl" style="--x:0;--y:0;--w:420;--o:0% 100%;--a:-1.8deg;--d:5.4s"><img src="assets/cover/canopy-l.webp" alt="" /></div>
+      <div class="el lean" data-tr="cr" style="--x:660;--y:0;--w:420;--o:100% 100%;--a:1.8deg;--d:6s;--dl:-2.6s"><img src="assets/cover/canopy-r.webp" alt="" /></div>
+      <!-- page 1 frame (the "light" behind the page-1 text). --c shrinks it on narrow phones -->
+      <div class="el frame" id="frame" style="--x:var(--c);--y:calc(var(--c) * 1.815);--w:calc(1080 - 2 * var(--c))">
+        <img src="assets/cover/frame.webp" alt="" />
+        <!-- photo window: the top of the frame, closed by a line like the frame's inner stroke -->
+        <div class="photo" id="photo"><img src="assets/photos/couple.webp" alt="Foto Zhafirah &amp; Ferdi" fetchpriority="high" /></div>
+        <span class="pline" id="pline" aria-hidden="true"></span>
+      </div>
+
+      <!-- L4 back: flower field, wayang -->
+      <div class="el live" data-f="0" style="--x:-12;--y:1632;--w:1103;--a:1.4deg;--d:5.6s"><img src="assets/cover/padang-bunga.webp" alt="" /></div>
+      <div class="el bob" data-w="l" style="--x:45;--y:1309;--w:489;--o:40% 100%;--d:3.2s"><img src="assets/cover/wayang-sinta.webp" alt="Wayang Sinta" /></div>
+      <div class="el bob" data-w="r" style="--x:540;--y:1309;--w:489;--o:60% 100%;--d:3.5s;--dl:-1.6s"><img src="assets/cover/wayang-rama.webp" alt="Wayang Rama" /></div>
+
+      <!-- L4 front: single stems, then the peony row over their lower ends (planted, not floating) -->
+      <div class="el live" data-f="2" style="--x:-16;--y:1648;--w:224;--o:45% 100%;--a:2.6deg;--d:4.4s"><img src="assets/cover/bunga-kuning.webp" alt="" /></div>
+      <div class="el live" data-f="2" style="--x:919;--y:1613;--w:224;--o:45% 100%;--a:2.6deg;--d:4.9s;--dl:-1.4s"><div class="fl"><img src="assets/cover/bunga-kuning.webp" alt="" /></div></div>
+      <div class="el live" data-f="2" style="--x:196;--y:1633;--w:157;--o:40% 100%;--a:2.4deg;--d:4.2s"><img src="assets/cover/lili-besar.webp" alt="" /></div>
+      <div class="el live" data-f="2" style="--x:529;--y:1656;--w:93;--o:40% 100%;--a:3deg;--d:4.6s;--dl:-2s"><img src="assets/cover/lili-besar.webp" alt="" /></div>
+      <div class="el live" data-f="2" style="--x:616;--y:1694;--w:79;--o:40% 100%;--a:3deg;--d:3.9s;--dl:-1s"><img src="assets/cover/lili-besar.webp" alt="" /></div>
+      <div class="el live" data-f="2" style="--x:794;--y:1629;--w:173;--o:40% 100%;--a:2.4deg;--d:4.7s;--dl:-3s"><div class="fl"><img src="assets/cover/lili-besar.webp" alt="" /></div></div>
+      <div class="el live" data-f="2" style="--x:149;--y:1729;--w:78;--o:50% 100%;--a:3deg;--d:4.1s;--dl:-.6s"><img src="assets/cover/lili-kecil.webp" alt="" /></div>
+      <div class="el live" data-f="1" style="--x:-20;--y:1760;--w:1122;--a:1.6deg;--d:4.9s"><img src="assets/cover/peony.webp" alt="" /></div>
+      <div class="el live" data-o="l" style="--x:-65;--y:1412;--w:240;--o:20% 60%;--a:1.6deg;--d:5.3s"><img src="assets/cover/anggrek-l.webp" alt="" /></div>
+      <div class="el live" data-o="r" style="--x:918;--y:1412;--w:240;--o:80% 60%;--a:1.6deg;--d:5.7s;--dl:-2.4s"><img src="assets/cover/anggrek-r.webp" alt="" /></div>
+      <div class="el live" data-f="3" style="--x:0;--y:1790;--w:1080;--a:2deg;--d:4.3s"><img src="assets/cover/bed.webp" alt="" /></div>
+      <!-- orchids hanging from the top canopies -->
+      <div class="el live" data-o="tl" style="--x:-50;--y:188;--w:230;--o:20% 10%;--a:1.8deg;--d:5.5s"><img src="assets/cover/anggrek-l.webp" alt="" /></div>
+      <div class="el live" data-o="tr" style="--x:894;--y:188;--w:230;--o:80% 10%;--a:1.8deg;--d:6s;--dl:-2.8s"><img src="assets/cover/anggrek-r.webp" alt="" /></div>
+
+      <!-- cover text -->
+      <div class="intro-ui" id="ui">
+        <div class="txt" style="top:calc(400 / 1960 * 100%)">
+          <p class="dear" data-ui>Dear,</p>
+          <p class="guest" id="guestName" data-ui>Tamu Undangan</p>
+          <p class="dear" data-ui style="text-transform:uppercase">You are invited to</p>
+        </div>
+        <div class="gunungan" data-ui><img src="assets/cover/gunungan.webp" alt="" /></div>
+        <div class="txt" style="top:calc(1112 / 1960 * 100%)">
+          <p class="cap" data-ui>The Wedding of</p>
+          <h1 class="names" data-ui style="margin-top:2.4cqw">Zhafirah &amp; Ferdi</h1>
+        </div>
+        <div class="btn-wrap"><div data-ui><button class="btn" id="openBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" /><path d="M3.5 7l8.5 6 8.5-6" /></svg>
+          Open Invitation
+        </button></div></div>
+      </div>
+
+      <!-- page 1 text -->
+      <div class="txt hero" id="hero" style="top:calc(1262 / 1960 * 100%)">
+        <p class="cap" style="font-size:3.7cqw">The Wedding of</p>
+        <h2 class="names big" style="margin:3.4cqw 0 3.6cqw">Zhafirah &amp; Ferdi</h2>
+        <p class="date">31.12.2026</p>
+      </div>
+
+      <!-- scroll hint (after opening) -->
+      <div class="scroll-hint" id="scrollHint" aria-hidden="true">
+        <svg viewBox="0 0 24 44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="1" width="16" height="25" rx="8" />
+          <circle class="dot" cx="12" cy="8" r="1.8" fill="currentColor" stroke="none" />
+          <path class="chev" d="M9.5 31.5l2.5 2.2 2.5-2.2" />
+          <path class="chev chev2" d="M9.5 36l2.5 2.2 2.5-2.2" />
+        </svg>
+      </div>
+    </div>
+
+
+    <!-- foliage curtain (outside the camera: it sits in front of the lens) -->
+    <div class="cur l" id="curL" aria-hidden="true"><div class="in">
+      <img src="assets/cover/pohon-merah.webp" alt="" style="left:-30%;top:-6%;width:135%" />
+      <img src="assets/cover/pohon-hijau.webp" alt="" style="left:-10%;top:24%;width:120%" />
+      <img src="assets/cover/pohon-merah.webp" alt="" style="left:-25%;top:50%;width:140%" />
+      <img src="assets/cover/pohon-merah.webp" alt="" style="left:30%;top:22%;width:100%" />
+    </div></div>
+    <div class="cur r" id="curR" aria-hidden="true"><div class="in">
+      <img src="assets/cover/pohon-merah.webp" alt="" style="left:-24%;top:-2%;width:135%" />
+      <img src="assets/cover/pohon-hijau.webp" alt="" style="left:-14%;top:30%;width:120%" />
+      <img src="assets/cover/pohon-merah.webp" alt="" style="left:-30%;top:56%;width:140%" />
+      <img src="assets/cover/pohon-hijau.webp" alt="" style="left:28%;top:4%;width:96%" />
+    </div></div>
+
+    <!-- wayang show in front of the closed foliage (like a dalang's screen): gunungan opens, Sinta & Rama meet -->
+    <div class="show" id="show" aria-hidden="true">
+      <div class="lamp" id="lamp"></div>
+      <div class="pup" id="shL"><span class="rod"></span><img src="assets/cover/wayang-sinta.webp" alt="" /></div>
+      <div class="pup" id="shR"><span class="rod"></span><img src="assets/cover/wayang-rama.webp" alt="" /></div>
+    </div>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+
+<!-- section 2 (shown once the invitation is opened): couple photo, QS Ar-Rum 21, countdown -->
+<section class="s2 after" id="s2" aria-label="Ayat dan hitung mundur" hidden>
+  <div class="top">
+    <p class="ar" lang="ar" data-rv>وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً</p>
+    <p class="tr" data-rv>“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+    <p class="src" data-rv>(QS. Ar-Rum: 21)</p>
+  </div>
+  <div class="ph"><img src="assets/photos/save-the-date.webp" alt="Foto Zhafirah &amp; Ferdi" /></div>
+  <div class="bot">
+    <p class="when" data-rv aria-label="Kamis, 31 Desember 2026"><span>31</span><span>Desember</span><span>2026</span></p>
+    <img class="div" src="assets/section2/divider.webp" alt="" data-rv />
+    <div class="cd" id="cd" role="timer" aria-label="Hitung mundur menuju hari pernikahan" data-rv>
+      <div><b>00</b><span>Hari</span></div><div><b>00</b><span>Jam</span></div><div><b>00</b><span>Menit</span></div><div><b>00</b><span>Detik</span></div>
+    </div>
+    <div data-rv><a class="btn" target="_blank" rel="noopener"
+      href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Pernikahan%20Zhafirah%20%26%20Ferdi&amp;dates=20261231T010000Z/20261231T070000Z&amp;ctz=Asia/Jakarta&amp;details=Akad%20Nikah%2008.00%20WIB%2C%20Resepsi%2011.00%20%E2%80%93%2014.00%20WIB&amp;location=Graha%20Darussalam%20Cilacap%2C%20Jl.%20Jendral%20Sudirman%20No%2034%20Cilacap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2" /><path d="M3.5 10h17M8 3v4M16 3v4" /></svg>
+      Save The Date
+    </a></div>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+
+<!-- section 3: bride & groom, in a bordered card -->
+<section class="s3 after" id="s3" aria-label="Mempelai" hidden>
+  <div class="bgw" aria-hidden="true"><i><img src="assets/section3/bg.webp" alt="" /><canvas></canvas><span class="megas"></span></i></div>
+  <div class="card">
+    <img class="orn3" src="assets/section3/ornamen.webp" alt="" data-rv />
+    <p class="intro" data-rv>Bismillahirrahmanirrahim<br />Assalamualaikum Warahmatullahi Wabarakatuh</p>
+    <p class="intro" data-rv>Dengan memohon ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami:</p>
+
+    <div class="who">
+      <div class="ov" data-rv><div class="pic"><img src="assets/section3/bride.webp" alt="Zhafirah" loading="lazy" /></div><img src="assets/section3/oval.webp" alt="" /></div>
+      <h2 class="nm" data-rv>Zhafirah</h2>
+      <p class="full" data-rv>Nur Zhafirah Arkasiwi, S.AP</p>
+      <p class="par" data-rv>Putri dari<small>Bapak Kabul Ariyanto</small><small>&amp; Ibu Sumarti</small></p>
+    </div>
+
+    <p class="amp" data-rv>&amp;</p>
+
+    <div class="who">
+      <div class="ov" data-rv><div class="pic"><img src="assets/section3/groom.webp" alt="Ferdi" loading="lazy" /></div><img src="assets/section3/oval.webp" alt="" /></div>
+      <h2 class="nm" data-rv>Ferdi</h2>
+      <p class="full" data-rv>Ferdi Praditya, S.AP</p>
+      <p class="par" data-rv>Putra dari<small>Bapak Suparno</small><small>&amp; Ibu Sugiarti</small></p>
+    </div>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 4: akad & resepsi over a couple photo; each event in a double pill (page-1 scene + cream card) -->
+<section class="s4 after" id="s4" aria-label="Waktu dan tempat acara" hidden>
+  <div class="bgw" aria-hidden="true"><i id="evSlides"><img data-src="assets/gallery/g4.webp" alt="" /><img data-src="assets/gallery/g6.webp" alt="" /><img data-src="assets/gallery/g10.webp" alt="" /><img data-src="assets/gallery/g2.webp" alt="" /><img data-src="assets/gallery/g8.webp" alt="" /></i></div>
+  <article class="ev" id="evAkad" data-rv>
+    <div class="scene" aria-hidden="true"><img src="assets/section4/scene.webp" alt="" /></div>
+    <div class="inner">
+      <img class="logo" src="assets/section4/gunungan.webp" alt="" data-rv />
+      <h3 data-rv>Akad Nikah</h3>
+      <div class="sep" data-rv><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.5C11.9 6.2 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></div>
+      <p class="day" data-rv>Kamis, 31 Desember 2026</p>
+      <p class="time" data-rv>08.00 WIB</p>
+      <span class="pin" data-rv><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
+      <p class="place" data-rv>Graha Darussalam Cilacap</p>
+      <p class="addr" data-rv>Jl. Jendral Sudirman No. 34, Cilacap</p>
+      <a class="map" data-rv href="https://maps.app.goo.gl/i8nVoaDHMmR2AJ3v9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg> Google Map</a>
+    </div>
+  </article>  <article class="ev" id="evResepsi" data-rv>
+    <div class="scene" aria-hidden="true"><img src="assets/section4/scene.webp" alt="" /></div>
+    <div class="inner">
+      <img class="logo" src="assets/section4/gunungan.webp" alt="" data-rv />
+      <h3 data-rv>Resepsi</h3>
+      <div class="sep" data-rv><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.5C11.9 6.2 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></div>
+      <p class="day" data-rv>Kamis, 31 Desember 2026</p>
+      <p class="time" data-rv>11.00 &ndash; 14.00 WIB</p>
+      <span class="pin" data-rv><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg></span>
+      <p class="place" data-rv>Graha Darussalam Cilacap</p>
+      <p class="addr" data-rv>Jl. Jendral Sudirman No. 34, Cilacap</p>
+      <a class="map" data-rv href="https://maps.app.goo.gl/i8nVoaDHMmR2AJ3v9" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg> Google Map</a>
+    </div>
+  </article>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 5: our gallery -->
+<section class="s5 after" id="s5" aria-label="Galeri" hidden>
+  <img class="orn5" src="assets/section3/ornamen.webp" alt="" data-rv />
+  <h2 data-rv>Our Gallery</h2>
+  <p class="gs" data-rv>Setiap momen bersamamu adalah cerita yang ingin kami kenang selamanya.</p>
+  <div class="grid">
+    <figure class="l" tabindex="0" role="button" data-rv style="--f:35%"><img src="assets/gallery/g3.webp" alt="Foto galeri 1" loading="lazy" decoding="async" /></figure>
+    <figure class="p" tabindex="0" role="button" data-rv style="--f:20%"><img src="assets/gallery/g2.webp" alt="Foto galeri 2" loading="lazy" decoding="async" /></figure>
+    <figure class="p" tabindex="0" role="button" data-rv style="--f:25%"><img src="assets/gallery/g4.webp" alt="Foto galeri 3" loading="lazy" decoding="async" /></figure>
+    <figure class="l" tabindex="0" role="button" data-rv style="--f:35%"><img src="assets/gallery/g7.webp" alt="Foto galeri 4" loading="lazy" decoding="async" /></figure>
+    <figure class="t" tabindex="0" role="button" data-rv style="--f:30%"><img src="assets/gallery/g9.webp" alt="Foto galeri 5" loading="lazy" decoding="async" /></figure>
+    <figure class="h" tabindex="0" role="button" data-rv style="--f:50%"><img src="assets/gallery/g5.webp" alt="Foto galeri 6" loading="lazy" decoding="async" /></figure>
+    <figure class="h" tabindex="0" role="button" data-rv style="--f:40%"><img src="assets/gallery/g1.webp" alt="Foto galeri 7" loading="lazy" decoding="async" /></figure>
+    <figure class="p" tabindex="0" role="button" data-rv style="--f:30%"><img src="assets/gallery/g8.webp" alt="Foto galeri 8" loading="lazy" decoding="async" /></figure>
+    <figure class="p" tabindex="0" role="button" data-rv style="--f:30%"><img src="assets/gallery/g10.webp" alt="Foto galeri 9" loading="lazy" decoding="async" /></figure>
+    <figure class="l" tabindex="0" role="button" data-rv style="--f:55%;aspect-ratio:4/3"><img src="assets/gallery/g6.webp" alt="Foto galeri 10" loading="lazy" decoding="async" /></figure>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 6: love story in polaroids -->
+<section class="s6 after" id="s6" aria-label="Kisah cinta" hidden>
+  <div class="bgw" aria-hidden="true"><i id="p1copy"></i></div>
+  <div class="head"><img src="assets/section3/ornamen.webp" alt="" data-rv /><h2 data-rv>Love Story</h2></div>
+  <div class="story">
+    <div class="st">
+      <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
+      <figure class="pol" data-rv="polL"><img src="assets/gallery/g5.webp" alt="Awal Bertemu" loading="lazy" decoding="async" style="--f:45%" /><figcaption lang="id"><b>Awal Bertemu</b><p>Kami berteman sejak kuliah di Universitas Diponegoro Kampus Rembang dengan prodi dan kelas yang sama. Namun, selama enam semester, kami hanya sebatas saling mengenal wajah. Hingga sebuah tugas kuliah mempertemukan kami dalam satu kelompok.</p><p>Berawal dari diskusi sederhana, tumbuh obrolan yang kian akrab, cerita yang saling dibagikan, hingga rasa nyaman yang hadir tanpa direncanakan. Tak disangka, pertemuan sederhana itu menjadi awal kisah cinta yang mengantarkan kami pada janji suci bersama.</p></figcaption></figure>
+    </div>
+    <div class="st">
+      <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
+      <figure class="pol" data-rv="polR"><img src="assets/gallery/g8.webp" alt="Pendekatan" loading="lazy" decoding="async" style="--f:30%" /><figcaption lang="id"><b>Pendekatan</b><p>Katanya cinta dapat tumbuh dengan kebersamaan. Seiring berjalannya waktu kami semakin dekat, saling bertukar cerita, saling support satu sama lain dan alam seakan terus berkonspirasi untuk menyatukan kami berdua.</p></figcaption></figure>
+    </div>
+    <div class="st">
+      <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
+      <figure class="pol" data-rv="polL"><img src="assets/gallery/g2.webp" alt="Lamaran" loading="lazy" decoding="async" style="--f:20%" /><figcaption lang="id"><b>Lamaran <em>- 2026</em></b><p>Kehendak-Nya menuntun kami pada sebuah pertemuan yang tak pernah disangka hingga akhirnya membawa kami pada sebuah ikatan suci yang dicintai-Nya. Kami melangsungkan acara lamaran pada tanggal 30 Mei 2026.</p></figcaption></figure>
+    </div>
+    <div class="st">
+      <span class="hrt" aria-hidden="true" data-rv><img src="assets/section4/gunungan.webp" alt="" /></span>
+      <figure class="pol" data-rv="polR"><img src="assets/gallery/g10.webp" alt="Menuju Halal" loading="lazy" decoding="async" style="--f:25%" /><figcaption lang="id"><b>Menuju Halal <em>- 2026</em></b><p>Percayalah, bukan karena bertemu lalu berjodoh tapi karena berjodohlah maka kami dipertemukan. Kami memutuskan untuk mengikrarkan janji suci pernikahan kami pada Kamis, 31 Desember 2026.</p><p>InsyaAllah, sebagaimana yang pernah dikatakan oleh Sayyidina Ali bin Abi Thalib, &ldquo;Apa yang menjadi takdirmu akan menemukan jalannya untuk menemukanmu.&rdquo;</p></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 7: RSVP (template demo: the name comes from the link and the confirm button stays locked) -->
+<section class="s7 after" id="s7" aria-label="Konfirmasi kehadiran" hidden>
+  <img class="orn5" src="assets/section3/ornamen.webp" alt="" data-rv />
+  <h2 data-rv>RSVP</h2>
+  <p class="lead" data-rv>Mohon kesediaan Bapak/Ibu/Saudara/i untuk mengonfirmasi kehadiran serta memberikan doa restu melalui form berikut.</p>
+  <form class="rv-card" id="rsvp" data-rv novalidate>
+    <span class="gold" aria-hidden="true"></span>
+    <div class="fg">
+      <label class="rl" for="rvName">Nama</label>
+      <input class="rv-in" id="rvName" type="text" maxlength="60" readonly autocomplete="name" />
+      <p class="hint" id="rvNameHint" hidden>Form RSVP &amp; ucapan hanya dapat diisi melalui tautan undangan resmi.</p>
+    </div>
+    <fieldset class="fg">
+      <legend class="rl">Konfirmasi Kehadiran</legend>
+      <div class="rads">
+        <label class="rad"><input type="radio" name="att" value="hadir" checked />Hadir</label>
+        <label class="rad"><input type="radio" name="att" value="belum" />Belum Pasti</label>
+        <label class="rad"><input type="radio" name="att" value="tidak" />Tidak Hadir</label>
+      </div>
+    </fieldset>
+    <div class="more" id="rvMore"><div>
+      <fieldset class="fg evbox">
+        <legend class="rl">Pilih acara yang akan dihadiri</legend>
+        <label class="chk" id="evAll"><input type="checkbox" id="chkAll" checked />Hadir Semua Acara</label>
+        <label class="chk" data-ev="akad"><input type="checkbox" checked /><span></span></label>
+        <label class="chk" data-ev="resepsi"><input type="checkbox" checked /><span></span></label>
+      </fieldset>
+      <div class="fg">
+        <label class="rl" for="rvPax">Jumlah Tamu (Pax)</label>
+        <select class="rv-sel" id="rvPax"></select>
+      </div>
+    </div></div>
+    <div class="fg">
+      <label class="rl" for="rvMsg">Ucapan &amp; Doa Restu <small id="rvCount">0/500</small></label>
+      <textarea class="rv-ta" id="rvMsg" maxlength="500" placeholder="Tuliskan doa dan harapan Anda di sini..."></textarea>
+    </div>
+    <button class="send" id="rvSend" type="submit">Kirim Konfirmasi</button>
+  </form>
+  <div class="wishes" data-rv>
+    <h3>Doa &amp; Ucapan</h3>
+    <ul class="wl" id="wishes"><li class="empty">Jadilah yang pertama mengirimkan doa &amp; ucapan.</li></ul>
+  </div>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 8: wedding gift over a couple photo (same double-pill frame as akad / resepsi) -->
+<section class="s8 after" id="s8" aria-label="Wedding gift" hidden>
+  <div class="bgw" aria-hidden="true"><i id="p1gift"></i></div>
+  <article class="ev gift" data-rv>
+    <div class="scene" aria-hidden="true"><img src="assets/section4/scene.webp" alt="" /></div>
+    <div class="inner">
+      <img class="logo" src="assets/section4/gunungan.webp" alt="" data-rv />
+      <h3 data-rv>Wedding Gift</h3>
+      <div class="sep" data-rv><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2.1 0 3.5 1.2 4.4 2.5C11.9 6.2 13.3 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></div>
+      <p class="note" data-rv>Doa restu Anda adalah karunia terindah bagi kami. Namun apabila Anda ingin memberikan tanda kasih, dapat melalui:</p>
+      <div class="bank" data-rv>
+        <div class="top"><svg class="chip" viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="5" fill="#E2C27F"/><path d="M1 11h12M1 19h12M27 11h12M27 19h12M13 1v28M27 1v28" stroke="#B8954E" stroke-width="1.4" fill="none"/></svg><span class="nm-b">SINARMAS</span></div>
+        <p class="no">0059 9710 07</p>
+        <div class="own"><span>a.n.<b>Nur Zhafirah Arkasiwi</b></span><button class="cp" type="button" data-copy="0059971007"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Salin</span></button></div>
+      </div>
+      <div class="bank" data-rv>
+        <div class="top"><svg class="chip" viewBox="0 0 40 30" aria-hidden="true"><rect x="1" y="1" width="38" height="28" rx="5" fill="#E2C27F"/><path d="M1 11h12M1 19h12M27 11h12M27 19h12M13 1v28M27 1v28" stroke="#B8954E" stroke-width="1.4" fill="none"/></svg><span class="nm-b">BCA</span></div>
+        <p class="no">7835 4728 09</p>
+        <div class="own"><span>a.n.<b>Ferdi Praditya</b></span><button class="cp" type="button" data-copy="7835472809"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><span>Salin</span></button></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- section 9: closing on the damask -->
+<section class="s9 after" id="s9" aria-label="Penutup" hidden>
+  <div class="arch" data-rv><img src="assets/photos/closing.webp" alt="Zhafirah &amp; Ferdi" loading="lazy" decoding="async" /></div>
+  <p class="msg" data-rv>Tiada kebahagiaan yang lebih indah selain dapat berbagi hari sakral ini bersama orang-orang terkasih. Kehadiran serta doa restu Bapak/Ibu/Saudara/i akan menjadi kenangan berharga di langkah awal kami.</p>
+  <p class="msg one" data-rv>Matur sembah nuwun. Kami yang berbahagia,</p>
+  <p class="fin" data-rv>Zhafirah &amp; Ferdi</p>
+</section>
+
+<div class="strip after" aria-hidden="true" hidden></div>
+<!-- footer: made by Joyever -->
+<footer class="s10 after" hidden>
+  <p class="mk" data-rv>Made with love by <b>joyever.id</b><br />visit our instagram, tiktok &amp; website below :</p>
+  <div class="soc" data-rv>
+    <a href="https://joyever.id" target="_blank" rel="noopener" aria-label="Website joyever.id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+    <a href="https://www.instagram.com/joyever.id" target="_blank" rel="noopener" aria-label="Instagram joyever.id"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a href="https://www.tiktok.com/@joyever.id" target="_blank" rel="noopener" aria-label="TikTok joyever.id"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.1a7.4 7.4 0 0 0 4.4 1.4V7.4a4.3 4.3 0 0 1-3.4-1.6z"/></svg></a>
+  </div>
+</footer>
+
+<!-- background music: starts with the Open Invitation tap, toggled by the vinyl button -->
+<audio id="bgm" src="assets/music/music.mp3" loop preload="none"></audio>
+<div class="mus" id="mus" hidden>
+  <div class="nt" aria-hidden="true">
+    <b style="--l:10%;--s:13px;--d:2.2s;--dl:0s;--x:-12px;--r:-15deg">&#9834;</b>
+    <b style="--l:55%;--s:11px;--d:2.5s;--dl:.7s;--x:14px;--r:20deg">&#9835;</b>
+    <b style="--l:35%;--s:12px;--d:2s;--dl:1.4s;--x:-4px;--r:5deg">&#9833;</b>
+  </div>
+  <button type="button" id="musBtn" aria-label="Putar musik" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#141414" stroke="currentColor" stroke-width="1.2" stroke-opacity=".85" /><circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width=".7" stroke-opacity=".4" /><circle cx="12" cy="12" r="6.2" stroke="currentColor" stroke-width=".7" stroke-opacity=".4" /><circle cx="12" cy="12" r="3.6" fill="#B8322A" /><circle cx="12" cy="12" r="1.2" fill="#FFF3D6" /></svg>
+  </button>
+</div>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Album foto" hidden>
+  <button class="lb-x" type="button" aria-label="Tutup"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="lb-main"><img id="lbImg" alt="" /><button class="lb-prev" type="button" aria-label="Foto sebelumnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="lb-next" type="button" aria-label="Foto berikutnya"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  <p class="lb-n" id="lbN"></p>
+  <div class="lb-th" id="lbTh"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="joyever-access-guard-script">
+  (function(){
+    var SUPABASE_URL = 'https://uazfzmuvunmhnjdfxbbi.supabase.co';
+    var ANON_KEY = 'sb_publishable_Kbhrasv4jWCwnd52QRvprQ_1bJ-EDpe';
+    var CUSTOMER_ID = ''; // TODO: sama dengan CUSTOMER_ID di bawah
+    if (!SUPABASE_URL || !ANON_KEY || !CUSTOMER_ID) return;
+    var DEVICE_KEY = 'joyever_device_id';
+    function getDeviceId(){
+      try{
+        var id = localStorage.getItem(DEVICE_KEY);
+        if(!id){
+          id = (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12));
+          localStorage.setItem(DEVICE_KEY, id);
+          if(localStorage.getItem(DEVICE_KEY) !== id) return null;
+        }
+        return id;
+      }catch(e){ return null; }
+    }
+    function showLock(reason){
+      if(document.getElementById('joyever-private-lock')) return;
+      var noLink = reason === 'no_code' || reason === 'unknown_code';
+      var body = noLink
+        ? 'Undangan ini hanya dapat dibuka melalui tautan pribadi yang dikirimkan oleh mempelai kepada Anda. Silakan buka kembali tautan dari pesan yang Anda terima.'
+        : 'Tautan pribadi ini telah mencapai batas perangkat yang diizinkan. Pastikan Anda membukanya dari browser atau aplikasi pertama kali, misalnya langsung dari chat WhatsApp.';
+      var hint = noLink
+        ? 'Belum menerima tautan pribadi? Silakan hubungi mempelai untuk mendapatkan akses.'
+        : 'Masih terkendala membuka? Hubungi mempelai agar akses perangkat Anda dapat dibuka kembali.';
+      var LOCK_ICON = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
+      var el = document.createElement('div');
+      el.id = 'joyever-private-lock';
+      el.setAttribute('role', 'alertdialog');
+      el.setAttribute('aria-modal', 'true');
+      el.setAttribute('aria-labelledby', 'joyever-lock-title');
+      el.setAttribute('style', 'position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 24px) 18px calc(env(safe-area-inset-bottom,0px) + 24px);background:#FAF6EC;background-image:radial-gradient(ellipse 95% 55% at 50% 0%,#EFE2C4 0%,rgba(250,246,236,0) 70%);color:#0E435A;font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;overflow-y:auto;-webkit-text-size-adjust:100%;text-size-adjust:100%;');
+      el.innerHTML = '<style>#joyever-private-lock *{box-sizing:border-box;text-shadow:none!important;-webkit-font-smoothing:antialiased;}#joyever-private-lock p,#joyever-private-lock button{font-family:"Plus Jakarta Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif!important;transform:none!important;opacity:1!important;}#joyever-private-lock h1{font-family:Lora,Georgia,"Times New Roman",serif!important;transform:none!important;opacity:1!important;}#joyever-lock-retry{transition:background-color .18s ease,transform .12s ease;}#joyever-lock-retry:hover{background:#093244!important;}#joyever-lock-retry:active{transform:scale(.98)!important;}#joyever-lock-retry:focus-visible{outline:2px solid #0E435A;outline-offset:3px;}</style><div style="width:100%;max-width:390px;text-align:center;"><div style="background:#F3ECDD;border:1px solid #E6DEC8;border-radius:24px;padding:34px 26px 28px;box-shadow:0 18px 44px -18px rgba(14,67,90,.16),0 2px 6px rgba(14,67,90,.04);"><div style="width:68px;height:68px;margin:0 auto 18px;border-radius:9999px;display:flex;align-items:center;justify-content:center;background:#0E435A;color:#FAF6EC;border:4px solid #EFE2C4;box-shadow:0 8px 20px -6px rgba(14,67,90,.35);">' + LOCK_ICON + '</div><p style="margin:0 0 8px;font-size:10.5px;line-height:1.2;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#75592A;">Akses Terbatas</p><h1 id="joyever-lock-title" style="margin:0 0 14px;font-size:21px;line-height:1.3;font-weight:600;letter-spacing:-.01em;color:#0E435A;">Undangan Ini Bersifat Pribadi</h1><p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#274857;">' + body + '</p><div style="background:#FAF6EC;border:1px solid #E6DEC8;border-radius:14px;padding:12px 14px;margin:0 0 ' + (noLink ? '4px' : '22px') + ';"><p style="margin:0;font-size:12.5px;line-height:1.55;color:#526D80;">' + hint + '</p></div>' + (noLink ? '' : '<button type="button" id="joyever-lock-retry" style="width:100%;min-height:46px;padding:0 24px;border:0;border-radius:9999px;background:#0E435A;color:#FAF6EC;font-size:14px;font-weight:600;letter-spacing:.01em;cursor:pointer;touch-action:manipulation;box-shadow:0 4px 12px rgba(14,67,90,.18);">Coba Lagi</button>') + '</div><p style="margin:20px 0 0;font-size:11.5px;letter-spacing:.03em;color:#526D80;">Undangan digital oleh <span style="font-family:Lora,Georgia,serif!important;font-style:italic;font-weight:700;color:#0E435A;">joyever</span></p></div>';
+      document.body.appendChild(el);
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      var retry = document.getElementById('joyever-lock-retry');
+      if(retry) retry.addEventListener('click', function(){ window.location.reload(); });
+      if(retry && retry.focus) retry.focus();
+    }
+    var params = new URLSearchParams(window.location.search);
+    var code = (params.get('c') || params.get('code') || '').trim() || null;
+    var isGroup = params.get('g') === '1' || params.get('group') === '1';
+    if (!code || isGroup) return;
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = ctrl ? window.setTimeout(function(){ ctrl.abort(); }, 4000) : null;
+    // preloader waits on this (bounded by the 4s timeout, fails open)
+    window.__joyeverAccess = fetch(SUPABASE_URL + '/rest/v1/rpc/check_invitation_access', {
+      method: 'POST',
+      headers: { apikey: ANON_KEY, Authorization: 'Bearer ' + ANON_KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_customer_id: CUSTOMER_ID, p_code: code, p_device_id: getDeviceId(), p_user_agent: navigator.userAgent }),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function(res){
+      if(!res.ok) return null;
+      return res.json();
+    }).then(function(data){
+      if(data && data.allowed === false) showLock(data.reason);
+    }).catch(function(){}).finally(function(){
+      if(timer) window.clearTimeout(timer);
+    });
+  })();
+  </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+
+<script>
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- guest from the link (Joyever RSVP Dashboard): ?c=<code> (name + pax), ?to=Nama, &g=1 group, &k=v/vv, &e=a/r ---------- */
+  const qs = new URLSearchParams(location.search);
+  const b64e = bytes => btoa(String.fromCharCode(...bytes)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const b64d = s => { s = s.replace(/-/g, '+').replace(/_/g, '/'); while (s.length % 4) s += '='; return Uint8Array.from(atob(s), ch => ch.charCodeAt(0)); };
+  // { name, pax } for a valid code, otherwise null (plain names like "Bapakku" stay plain)
+  function decodeGuest(code) {
+    code = (code || '').trim(); if (code.length < 5) return null;
+    const salt = code.slice(0, 4), b64 = code.slice(4);
+    if (!/^[0-9a-f]{4}$/i.test(salt)) return null;
+    const [h0, h1, h2, h3] = [...salt].map(c => parseInt(c, 16));
+    if (h2 !== ((h0 ^ h1 ^ 0xa) & 0xf)) return null;
+    try {
+      const sc = b64d(b64); if (b64e(sc) !== b64) return null;
+      const n = parseInt(salt, 16), bytes = sc.map((b, i) => b ^ (((n >> ((i % 2) * 8)) & 0xff) || 0x5a));
+      const raw = new TextDecoder().decode(bytes).trim();
+      if (!raw || /[\x00-\x1f\x7f\ufffd]/.test(raw)) return null;
+      const clean = s => s.replace(/:\s*(\d+)$/, '').trim();
+      if (raw.includes(':::')) { const [nm, q] = raw.split(':::'), pax = parseInt(q, 10); return clean(nm) ? { name: clean(nm), pax: pax >= 1 && pax <= 500 ? pax : 0 } : null; }
+      const q = (h3 - h0 - h1 + 32) & 0xf;
+      return q >= 1 && q <= 10 && clean(raw) ? { name: clean(raw), pax: q } : null;
+    } catch (e) { return null; }
+  }
+  const rawParam = (qs.get('c') || qs.get('code') || qs.get('to') || qs.get('guest') || qs.get('name') || qs.get('tamu') || '').trim();
+  const guest = { has: !!rawParam && rawParam.toLowerCase() !== 'guest', name: '', pax: 0, group: false, param: rawParam };
+  if (guest.has) {
+    const dec = decodeGuest(rawParam);
+    guest.name = (dec ? dec.name : rawParam.replace(/\+/g, ' ')).trim().slice(0, 60);
+    guest.pax = dec ? dec.pax : 0;
+    const pq = parseInt(qs.get('pax') || qs.get('quota') || qs.get('max') || qs.get('guests') || '', 10);
+    if (pq >= 1 && pq <= 500) guest.pax = pq;
+    const g = qs.get('g') || qs.get('group') || qs.get('grup');
+    guest.group = g === '1' || g === 'true';
+    $('#guestName').textContent = guest.name;
+    const k = (qs.get('k') || qs.get('vip') || '').toLowerCase(), badge = k === 'vv' || k === 'vvip' ? 'VVIP' : k === 'v' || k === 'vip' ? 'VIP' : '';
+    if (badge) { const b = document.createElement('span'); b.className = 'vip'; b.textContent = badge; $('#guestName').append(b); }
+  }
+
+  /* ---------- drifting clouds (WebGL on a painted sky) ----------
+     The sky slides slowly to the right in two cross-faded phases (so the loop never jumps),
+     and a slow noise field folds the clouds so they billow instead of moving as one sheet.
+     Used on the cover and the section 3 painting.
+     [m0, m1] = where the sky ends (fraction of the picture's height): below it nothing moves.
+     The canvas copies the picture's object-fit: cover crop, and only runs while on screen. */
+  function startSky(canvas, img, m0, m1) {
+    let gl; try { gl = canvas.getContext('webgl', { premultipliedAlpha: false, antialias: false }); } catch (e) {}
+    if (!gl || reduce) { canvas.remove(); return; }
+    const vs = `attribute vec2 p; varying vec2 uv; void main(){ uv = vec2(p.x*.5+.5, .5-p.y*.5); gl_Position = vec4(p,0.,1.); }`;
+    const fs = `precision mediump float;
+      varying vec2 uv; uniform sampler2D tex; uniform float t; uniform vec4 crop; uniform vec2 sky;
+      float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+      float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+        return mix(mix(h(i), h(i+vec2(1,0)), f.x), mix(h(i+vec2(0,1)), h(i+vec2(1,1)), f.x), f.y); }
+      float fbm(vec2 p){ return n(p)*.6 + n(p*2.1+3.7)*.3 + n(p*4.3+7.1)*.1; }
+      void main(){
+        vec2 q = crop.xy + uv * crop.zw;                    // same crop as object-fit: cover
+        vec3 base = texture2D(tex, q).rgb;
+        float m = 1. - smoothstep(sky.x, sky.y, q.y);       // sky only; hills, trees and water stay still
+        if (m < .01) { gl_FragColor = vec4(base, 1.); return; }
+        vec2 w = vec2(fbm(q*vec2(2.2, 4.) + vec2(t*.16, 0.)), fbm(q*vec2(2.2, 4.) + vec2(4.3, t*.13))) - .5;
+        vec2 d = w * vec2(.05, .028);                       // billow
+        float ph = fract(t*.055), ph2 = fract(ph + .5);
+        vec3 a = texture2D(tex, q + d - vec2(ph*.15, 0.)).rgb;
+        vec3 b = texture2D(tex, q + d - vec2(ph2*.15, 0.)).rgb;
+        vec3 flow = mix(a, b, abs(ph*2. - 1.));
+        gl_FragColor = vec4(mix(base, flow, m), 1.);
+      }`;
+    const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+    const pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { canvas.remove(); return; }
+    gl.useProgram(pr);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
+    try { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); } catch (e) { canvas.remove(); return; }
+    const uT = gl.getUniformLocation(pr, 't'), uC = gl.getUniformLocation(pr, 'crop');
+    gl.uniform2f(gl.getUniformLocation(pr, 'sky'), m0, m1);
+    const size = () => {
+      const r = { width: canvas.clientWidth, height: canvas.clientHeight }, d = Math.min(devicePixelRatio || 1, 1.5);   // layout size: the camera's zoom must not resize it
+      if (!r.width || !r.height) return;
+      canvas.width = Math.round(r.width * d); canvas.height = Math.round(r.height * d); gl.viewport(0, 0, canvas.width, canvas.height);
+      const ia = img.naturalWidth / img.naturalHeight, ba = r.width / r.height, sx = ba < ia ? ba / ia : 1, sy = ba < ia ? 1 : ia / ba;
+      gl.uniform4f(uC, (1 - sx) / 2, (1 - sy) / 2, sx, sy);
+    };
+    new ResizeObserver(size).observe(canvas);
+    let on = false;
+    new IntersectionObserver(es => { on = es[0].isIntersecting; }).observe(canvas);
+    const t0 = performance.now() - 20000;   // start mid-drift so the first frame is already "alive"
+    (function frame(now) {
+      if (on && canvas.width) { gl.uniform1f(uT, ((now - t0) / 1000) % 3000); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+      requestAnimationFrame(frame);
+    })(t0);
+  }
+  // a sky starts once its picture is decoded (the canvas covers the picture only when it can draw)
+  const skyOn = (canvas, m0, m1) => { const img = canvas.previousElementSibling;
+    (img.decode ? img.decode() : Promise.resolve()).then(() => startSky(canvas, img, m0, m1), () => canvas.remove()); };
+
+  /* ---------- mega mendung clouds sailing slowly from right to left across each painted sky ----------
+     each layer keeps 2-3 clouds, the four kinds in turn: new ones enter off the right edge at a random height, size and pace,
+     with a slow rise and fall, and the first ones start mid-way so the sky is never empty */
+  function megaSky(layer, y0, y1) {
+    if (reduce) return;
+    let started = false, bag = [], last = 0;
+    const one = (midway) => {
+      const W = layer.clientWidth, H = layer.clientHeight;
+      if (!W || !H) return gsap.delayedCall(2, one, [midway]);
+      if (!bag.length) { bag = [1, 2, 3, 4].sort(() => Math.random() - .5); if (bag[3] === last) bag.unshift(bag.pop()); }
+      last = bag.pop();
+      const img = new Image(), w = W * rnd(.11, .17);
+      img.src = `assets/clouds/mega-${last}.webp`; img.alt = '';
+      img.style.width = w + 'px';
+      if (Math.random() < .5) img.style.scale = '-1 1';
+      layer.append(img);
+      const y = H * rnd(y0, y1), dur = (W + w) / (W * rnd(.018, .03));   // crosses the sky in roughly 35-55 s
+      gsap.set(img, { x: W, y, opacity: 0 });
+      const tl = gsap.timeline({ onComplete: () => img.remove() })
+        .to(img, { x: -w, duration: dur, ease: 'none' }, 0)
+        .to(img, { opacity: rnd(.75, .92), duration: 3, ease: 'sine.out' }, 0)
+        .to(img, { y: y - H * rnd(.01, .025), duration: rnd(6, 9), yoyo: true, repeat: Math.ceil(dur / 7), ease: 'sine.inOut' }, 0);
+      if (midway) tl.progress(rnd(.2, .7));
+    };
+    new IntersectionObserver(es => {
+      if (!es[0].isIntersecting || started) return;
+      started = true;
+      one(true); one(true);
+      (function next() { one(false); gsap.delayedCall(rnd(14, 22), next); })();
+    }).observe(layer);
+  }
+
+  // every stem sways in its own direction and tempo
+  $$('.sway, .breeze').forEach(el => {
+    const base = parseFloat(el.style.getPropertyValue('--a')) || 2;
+    el.style.setProperty('--a', (base * (.85 + Math.random() * .3) * (Math.random() < .5 ? -1 : 1)).toFixed(2) + 'deg');
+    el.style.setProperty('--dl', (-Math.random() * 6).toFixed(2) + 's');
+  });
+
+  // side crop of the canvas on narrow phones, in design units (1080 wide): the page-1 frame shrinks to stay inside
+  const cover = $('#cover'), stage = $('#stage');
+  const fit = () => stage.style.setProperty('--c', Math.max(0, (stage.clientWidth - cover.clientWidth) / 2 * 1080 / stage.clientWidth).toFixed(1));
+  let lastW = innerWidth;
+  fit(); addEventListener('resize', () => { if (innerWidth !== lastW) { lastW = innerWidth; fit(); } });
+
+  /* ---------- cover: the whole scene is there, the text fades in ---------- */
+  function showCover() {
+    stage.classList.remove('wait');
+    startSky($('#sky'), $('#bgImg'), .40, .53);
+    if (reduce) return;
+    gsap.timeline({ defaults: { ease: 'power3.out' } })
+      .from('#cam', { opacity: 0, scale: 1.04, duration: 1.4, transformOrigin: '50% 60%' })
+      .from('#glow', { opacity: 0, duration: 1.2 }, .4)
+      .from('[data-ui]', { opacity: 0, y: 14, duration: .9, stagger: .12 }, .7);
+  }
+
+  /* ---------- open: foliage closes like a curtain, then parts as the camera flies in ---------- */
+  const FLOWERS = '[data-f], [data-o="l"], [data-o="r"]';
+  const LATE = '[data-tr], [data-j], [data-w], [data-o="tl"], [data-o="tr"]';
+  let openTL;
+
+  let pageClouds = false;
+  // love story + wedding gift backgrounds = page 1 itself, as it stands after the opening (live: swaying, sky, clouds),
+  // without its frame, texts, birds and scroll hint
+  function copyPage1(box) {
+    const st = document.createElement('div'), cam = $('#cam').cloneNode(true);
+    cam.querySelectorAll('.frame, .glow, .fly, .intro-ui, .hero, .scroll-hint').forEach(e => e.remove());
+    cam.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); cam.removeAttribute('id');
+    const old = cam.querySelector('.sky canvas'), cv = document.createElement('canvas'); old.replaceWith(cv);
+    const megas = cam.querySelector('.megas'); megas.textContent = '';
+    st.className = 'stage'; st.append(cam); box.append(st);
+    skyOn(cv, .40, .53); megaSky(megas, .025, .06);
+    if (!reduce) {   // the clone has no GSAP tweens of its own: give its flowers the same life
+      cam.querySelectorAll('[data-f="0"] img, [data-f="1"] img, [data-f="3"] img').forEach(i => alive(i, .4, .5, .6, .006, 2.2));
+      cam.querySelectorAll('[data-f="2"] img').forEach(i => alive(i, 4.5, 2.5, 1.5, .03));
+      cam.querySelectorAll('[data-o] img').forEach(i => alive(i, 6, 3.5, 3, .06));
+    }
+  }
+  function showHint() {
+    if (!pageClouds) { pageClouds = true; megaSky($('#megaCover'), .025, .06); copyPage1($('#p1copy')); copyPage1($('#p1gift')); }   // page 1 only, never on the closed cover
+    $$('.after').forEach(s => { s.hidden = false; });
+    gsap.set('#scrollHint', { visibility: 'visible' });
+    if (!reduce) gsap.from('#scrollHint svg', { opacity: 0, y: 10, duration: 1, immediateRender: true });
+  }
+
+  /* ---------- birds ---------- */
+  const fly = $('#fly'), rnd = (a, b) => a + Math.random() * (b - a);
+  // a small flock crosses the sky: flap, flap, glide (SMIL morph of the wing line), a slow rise and fall
+  const UP = 'M50 30 Q34 14 6 8 Q30 24 50 34 Q70 24 94 8 Q66 14 50 30Z',
+        MID = 'M50 30 Q30 26 2 28 Q30 33 50 34 Q70 33 98 28 Q70 26 50 30Z',
+        DOWN = 'M50 30 Q34 38 10 50 Q32 38 50 34 Q68 38 90 50 Q66 38 50 30Z';
+  function birds() {
+    const W = fly.clientWidth, H = fly.clientHeight, dir = Math.random() < .5 ? 1 : -1, n = 2 + (Math.random() * 3 | 0);
+    const y0 = H * rnd(.08, .2), dur = rnd(7, 9.5);
+    for (let k = 0; k < n; k++) {
+      const s = W * rnd(.04, .065), b = rnd(1.3, 1.8);
+      fly.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 60" width="${s}" height="${s * .6}">
+        <path fill="#3A2A22" fill-opacity=".85" d="${UP}"><animate attributeName="d" dur="${b.toFixed(2)}s" begin="-${rnd(0, b).toFixed(2)}s" repeatCount="indefinite"
+          values="${[UP, DOWN, UP, DOWN, MID, MID, UP].join(';')}" keyTimes="0;.14;.28;.42;.56;.9;1" calcMode="spline"
+          keySplines="${Array(6).fill('.45 0 .55 1').join(';')}" /></path>
+        <ellipse cx="50" cy="32" rx="3" ry="5.5" fill="#3A2A22" /></svg>`);
+      const el = fly.lastElementChild, back = k * W * .07, y = y0 + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * H * .022;
+      gsap.set(el, { xPercent: -50, yPercent: -50, y });
+      gsap.fromTo(el, { x: dir > 0 ? -s - back : W + s + back }, { x: dir > 0 ? W + s + W * .3 - back : -s - W * .3 + back, duration: dur, ease: 'none', delay: k * .15, onComplete: () => el.remove() });
+      gsap.to(el, { y: y - H * rnd(.02, .05), rotate: rnd(-6, 6), duration: dur / 3, yoyo: true, repeat: 2, ease: 'sine.inOut', delay: k * .15 });
+    }
+  }
+
+  // two flocks only, then the sky stays calm
+  function flyLoop(i = 0) {
+    birds();
+    if (i < 1) gsap.delayedCall(rnd(6, 8), flyLoop, [i + 1]);
+  }
+
+  /* ---------- flowers that live: every bloom wanders on its own (tilt, drift, breathe), each new
+     move picked at random, so no two flowers ever move the same way ---------- */
+  function alive(img, r, x, y, s, k = 0) {
+    const go = () => gsap.to(img, { rotation: rnd(-r, r), xPercent: rnd(-x, x), yPercent: rnd(-y, y), scale: 1 + rnd(-s, s),
+      skewX: rnd(-k, k), duration: rnd(1.8, 3.6), ease: 'sine.inOut', onComplete: go });
+    gsap.delayedCall(rnd(0, 1.2), go);
+  }
+  if (!reduce) {
+    $$('[data-f="0"] img, [data-f="1"] img, [data-f="3"] img').forEach(i => alive(i, .4, .5, .6, .006, 2.2));   // flower rows: wind
+    $$('[data-f="2"] img').forEach(i => alive(i, 4.5, 2.5, 1.5, .03));                                       // single stems
+    $$('[data-o] img').forEach(i => alive(i, 6, 3.5, 3, .06));                                         // red-white orchids
+  }
+
+  /* ---------- music: play/pause on the vinyl, paused while the tab is hidden (and resumed if it was playing) ---------- */
+  const bgm = $('#bgm'), mus = $('#mus'), musBtn = $('#musBtn');
+  let musOn = false;
+  const setMus = on => {
+    musOn = on; mus.classList.toggle('on', on);
+    musBtn.setAttribute('aria-pressed', on); musBtn.setAttribute('aria-label', on ? 'Jeda musik' : 'Putar musik');
+    if (on) bgm.play().catch(() => setMus(false)); else bgm.pause();
+  };
+  musBtn.addEventListener('click', () => setMus(!musOn));
+  document.addEventListener('visibilitychange', () => { if (musOn) document.hidden ? bgm.pause() : bgm.play().catch(() => {}); });
+
+  $('#openBtn').addEventListener('click', () => {
+    const btn = $('#openBtn');
+    if (btn.disabled) return;
+    btn.disabled = true;
+    mus.hidden = false; setMus(true);   // inside the tap, so phones allow the sound
+    $$('.after').forEach(s => { s.hidden = false; });   // the next sections can be scrolled to while the opening still plays
+    // an early tap: finish the cover's fade-in at once (killing it would leave the scene half faded)
+    gsap.getTweensOf('#cam, #glow, [data-ui]').forEach(t => t.progress(1).kill());
+    if (reduce) { $('#ui').remove(); gsap.set('#glow', { autoAlpha: 0 }); gsap.set('#frame, #hero', { visibility: 'visible' }); showHint(); return; }
+
+    // fromTo() would apply its start state at once (zooming the camera before the curtain closes):
+    // every later tween waits for its own start time instead
+    const tl = openTL = gsap.timeline({ defaults: { ease: 'power3.out', immediateRender: false } });
+    gsap.set('#curL', { xPercent: -110, visibility: 'visible' });
+    gsap.set('#curR', { xPercent: 110, visibility: 'visible' });
+    // one element at a time: [selector, from, start time, duration, ease]
+    const enter = (sel, from, at, dur, ease) => tl.fromTo(sel, { autoAlpha: 0, ...from },
+      { autoAlpha: 1, xPercent: 0, yPercent: 0, scale: 1, scaleX: 1, scaleY: 1, rotate: 0, duration: dur, ease: ease || 'power3.out' }, at);
+
+    // 1) text and light leave, the camera leans in, foliage closes in from both sides
+    tl.to('[data-ui]', { opacity: 0, y: -14, filter: 'blur(4px)', duration: .7, stagger: .06, ease: 'power2.in' }, 0)
+      .to('#glow', { opacity: 0, duration: 1, ease: 'power1.inOut' }, .1)
+      .to('#cam', { scale: 1.06, duration: 1.6, ease: 'power1.in', transformOrigin: '50% 70%' }, 0)
+      .to('#curL, #curR', { xPercent: 0, duration: 1.4, ease: 'power3.inOut' }, .2);
+
+    // 2) behind the closed foliage: only sky + house stay, the camera is already close to the house
+    tl.call(() => {
+      $('#ui').remove();
+      gsap.set(FLOWERS + ',' + LATE, { autoAlpha: 0 });
+      gsap.set('#cam', { scale: 1.9, transformOrigin: '50% 96%' });
+    }, null, 1.65);
+
+    // 3) the foliage (and the wayang on it) is pulled back to the sides, growing and blurring as it
+    //    rushes past the lens; it fades only on its way out, and is hidden once fully off screen.
+    //    Scaled from its inner edge, so it grows outward and never back over the scene.
+    tl.to('#curL', { xPercent: -118, scale: 1.6, filter: 'blur(8px)', duration: 3.4, ease: 'power2.inOut', transformOrigin: '100% 50%' }, 1.9)
+      .to('#curR', { xPercent: 118, scale: 1.6, filter: 'blur(8px)', duration: 3.4, ease: 'power2.inOut', transformOrigin: '0% 50%' }, 1.9)
+      .to('#shL', { xPercent: -50, yPercent: 70, rotate: -12, scale: 1.2, filter: 'blur(5px)', duration: 2.2, ease: 'power2.in' }, 1.9)
+      .to('#shR', { xPercent: 50, yPercent: 70, rotate: 12, scale: 1.2, filter: 'blur(5px)', duration: 2.2, ease: 'power2.in' }, 2.0)
+      .to('#lamp', { opacity: 0, duration: 1.6, ease: 'power1.inOut' }, 1.9)
+      .to('#curL, #curR, #shL, #shR', { opacity: 0, duration: 1.2, ease: 'power1.in' }, 4.0)
+      .to('#cam', { scale: 1.7, duration: 3.4, ease: 'power2.out' }, 1.9)
+      .set('#curL, #curR, #show', { autoAlpha: 0 }, 5.4);
+
+    // 4) the flower bed grows in, one piece at a time, while the camera is still close
+    enter('[data-f="0"]', { yPercent: 22 }, 2.9, 1.8);
+    enter('[data-f="1"]', { yPercent: 45 }, 3.3, 1.6);
+    enter('[data-f="3"]', { yPercent: 60 }, 3.6, 1.7);
+    $$('[data-f="2"]').forEach((el, i) =>
+      enter(el, { yPercent: 40, scale: .3, rotate: (i % 2 ? 10 : -10), transformOrigin: '50% 100%' }, 4.0 + [0, 5, 1, 4, 3, 2, 6][i] * .3, 1.4, 'back.out(1.7)'));
+    enter('[data-o="l"]', { xPercent: -70, rotate: -18, transformOrigin: '0% 60%' }, 5.3, 1.7);
+    enter('[data-o="r"]', { xPercent: 70, rotate: 18, transformOrigin: '100% 60%' }, 5.7, 1.7);
+
+    // 5) the camera pulls back slowly: house and flower bed are already in place
+    tl.to('#cam', { scale: 1, duration: 4.2, ease: 'power2.inOut' }, 6.3);
+
+    // 6) trees, one by one: centre oaks grow up behind the house, red oaks walk in from the sides,
+    //    bananas unfold from their stem, then the big corner canopies lean in from above
+    enter('[data-tr="gc"]', { yPercent: 20, scale: .82, transformOrigin: '50% 100%' }, 8.3, 2.4);
+    enter('[data-tr="gr"]', { yPercent: 20, scale: .82, transformOrigin: '50% 100%' }, 8.8, 2.4);
+    enter('[data-tr="rl"]', { xPercent: -60, rotate: -7, transformOrigin: '50% 100%' }, 9.3, 2.4);
+    enter('[data-tr="rr"]', { xPercent: 60, rotate: 7, transformOrigin: '50% 100%' }, 9.8, 2.4);
+    enter('[data-tr="bl"]', { scaleY: .25, scaleX: .55, rotate: -14, transformOrigin: '60% 70%' }, 10.3, 2.2, 'back.out(1.5)');
+    enter('[data-tr="br"]', { scaleY: .25, scaleX: .55, rotate: 14, transformOrigin: '60% 70%' }, 10.7, 2.2, 'back.out(1.5)');
+    enter('[data-tr="cl"]', { xPercent: -45, yPercent: -12, rotate: -5, transformOrigin: '0% 100%' }, 11.1, 2.6);
+    enter('[data-tr="cr"]', { xPercent: 45, yPercent: -12, rotate: 5, transformOrigin: '100% 100%' }, 11.5, 2.6);
+
+    // 7) janur kuning swings down from its pole, then the orchids bloom in the canopies
+    enter('[data-j="l"]', { rotate: -32, yPercent: -16, transformOrigin: '8% 100%' }, 12.0, 2.6, 'elastic.out(1, .55)');
+    enter('[data-j="r"]', { rotate: 32, yPercent: -16, transformOrigin: '92% 100%' }, 12.6, 2.6, 'elastic.out(1, .55)');
+    enter('[data-o="tl"]', { scale: .3, rotate: -20, transformOrigin: '20% 10%' }, 13.0, 1.6, 'back.out(1.6)');
+    enter('[data-o="tr"]', { scale: .3, rotate: 20, transformOrigin: '80% 10%' }, 13.3, 1.6, 'back.out(1.6)');
+
+    // 8) wayang are brought on stage like a dalang does: gliding in with small steps, then a bow
+    enter('[data-w="l"]', { xPercent: -85, rotate: -8, transformOrigin: '40% 100%' }, 13.6, 2.8, 'power2.out');
+    tl.to('[data-w="l"]', { yPercent: -3, duration: .32, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 13.6);
+    enter('[data-w="r"]', { xPercent: 85, rotate: 8, transformOrigin: '60% 100%' }, 14.3, 2.8, 'power2.out');
+    tl.to('[data-w="r"]', { yPercent: -3, duration: .32, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 14.3)
+      .to('[data-w="l"]', { rotate: 5, duration: .7, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 16.6)
+      .to('[data-w="r"]', { rotate: -5, duration: .7, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 16.75);
+
+    // 9) after a short pause: the light (frame), the photo, then the text, last
+    tl.set('#hero > *', { opacity: 0, y: 16, filter: 'blur(6px)' }, 16)
+      .set('#hero .names', { letterSpacing: '.06em' }, 16)
+      .set('#hero', { visibility: 'visible' }, 16)
+      .fromTo('#frame', { autoAlpha: 0, scale: .94, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power2.out' }, 16)
+      .fromTo('#photo', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.out' }, 16.5)
+      .fromTo('#photo img', { scale: 1.18 }, { scale: 1, duration: 6, ease: 'power2.out' }, 16.5)
+      .fromTo('#pline', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power2.inOut' }, 16.7)
+      .to('#hero > *', { opacity: 1, y: 0, filter: 'blur(0px)', duration: 1.3, stagger: .3 }, 17.4)
+      .to('#hero .names', { letterSpacing: '0em', duration: 1.9, ease: 'power2.out' }, 17.7)
+      .call(showHint, null, 19.2);
+
+    // 2b) everything from the parting on waits for a wayang scene on the closed foliage: the dalang
+    //     lifts Sinta, then Rama, up from below on their rods in an arc and plants them apart (they never
+    //     touch); they only hover gently (a slow rise and a slight lean), then are pulled down and away
+    //     as the foliage opens
+    const D = 3.4;
+    tl.shiftChildren(D, false, 1.7);
+    gsap.set('#show', { visibility: 'visible' });
+    gsap.set('#lamp, #shL, #shR', { autoAlpha: 0 });
+    tl.to('#lamp', { autoAlpha: 1, duration: 1, ease: 'power1.out' }, 1.5)
+      .fromTo('#shL', { autoAlpha: 1, xPercent: -66, yPercent: 50, rotate: -16, scale: .8 }, { xPercent: -35, yPercent: 0, rotate: 0, duration: 1.7, ease: 'power3.out' }, 1.6)
+      .fromTo('#shR', { autoAlpha: 1, xPercent: 66, yPercent: 50, rotate: 16, scale: .8 }, { xPercent: 35, yPercent: 0, rotate: 0, duration: 1.7, ease: 'power3.out' }, 1.9)
+      // both just float: a slow rise and a slight lean, then settle (done before they are pulled away)
+      .to('#shL', { yPercent: -3, rotate: 1.2, duration: .9, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.4)
+      .to('#shR', { yPercent: -3, rotate: -1.2, duration: .9, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 3.6)
+      .call(flyLoop, null, 5.8);
+    tl.timeScale(1.5);   // the whole opening plays 1.5x faster (about 15 s instead of 25 s)
+  });
+
+  /* ---------- section 2 ---------- */
+  // every revealed element gets its kind from what it is (markup only says data-rv)
+  const KINDS = [['.grid figure', 'pop'], ['.logo', 'twirl'], ['.ov', 'bloom'], ['.ev, .rv-card', 'card'], ['.arch', 'bloom'], ['.amp', 'spin'],
+    ['.orn3, .orn5, .div, .sep, .head img, .gl', 'unfold'], ['.nm, .when, .ev h3, .s5 h2, .s6 h2, .s7 h2, .fin', 'ink'], ['.note', 'rise'], ['.cd, .map, .pin, .hrt, .bank, .wa, .soc, [data-rv] > .btn, [data-rv] > .ig', 'pop']];
+  $$('[data-rv]').forEach(el => {
+    if (el.dataset.rv) return;
+    const k = KINDS.find(([q]) => el.matches(q) || (el.firstElementChild && el.firstElementChild.matches(q) && /btn|ig/.test(q)));
+    el.dataset.rv = k ? k[1] : 'rise';
+  });
+  // the ones that come into view in the same moment follow one another
+  // (checked against the layout box on scroll: IntersectionObserver counts clip-path, so the
+  //  clipped 'unfold' kind would never register as visible)
+  let rvLeft = [...$$('[data-rv]')], rvTick = 0;
+  const reveal = () => {
+    rvTick = 0; const vh = innerHeight; let k = 0;
+    // at the very end of the page the last items can never rise above 90% of the view: take the whole view then
+    const line = scrollY + vh >= document.documentElement.scrollHeight - 4 ? vh : vh * .9;
+    rvLeft = rvLeft.filter(el => {
+      const r = el.getBoundingClientRect();
+      if (!r.height || r.top > line || r.bottom < 0) return true;          // hidden section, below or above the view
+      el.style.transitionDelay = Math.min(k++ * .13, .65) + 's'; el.classList.add('in'); return false;
+    });
+    if (!rvLeft.length) removeEventListener('scroll', onRvScroll);
+  };
+  const onRvScroll = () => { if (!rvTick) rvTick = requestAnimationFrame(reveal); };
+  addEventListener('scroll', onRvScroll, { passive: true }); addEventListener('resize', onRvScroll);
+
+  /* ---------- RSVP + wishes (Supabase, Joyever RSVP Dashboard) ---------- */
+  // TODO: isi CUSTOMER_ID & OWNER_ID dari RSVP Dashboard Joyever (selama kosong: RSVP terkunci, batas perangkat nonaktif)
+  const SUPABASE_URL = 'https://uazfzmuvunmhnjdfxbbi.supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_Kbhrasv4jWCwnd52QRvprQ_1bJ-EDpe';
+  const CUSTOMER_ID = '';
+  const OWNER_ID = ''; // pemilik akun di RSVP Dashboard
+  const db = window.supabase && /^[0-9a-f-]{36}$/i.test(CUSTOMER_ID)
+    ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } }) : null;
+
+  const toast = msg => { const el = $('#toast'); el.textContent = msg; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 3200); };
+  const TAG = /^\[(Hadir:[^\]]+|Tidak Hadir|Belum Pasti)\]\s*/i;
+
+  // events: titles + dates read from the event cards; &e=a (akad only) / &e=r (resepsi only) / comma combos
+  const EVENTS = [
+    { key: 'akad', el: $('#evAkad'), codes: ['a', 'akad', '1', 'ev-1'] },
+    { key: 'resepsi', el: $('#evResepsi'), codes: ['r', 'resepsi', 'reception', '2', 'ev-2'] },
+  ];
+  EVENTS.forEach(ev => { ev.title = ev.el.querySelector('h3').textContent.trim(); ev.day = ev.el.querySelector('.day').textContent.trim(); });
+  const evRaw = (qs.get('e') || qs.get('s') || qs.get('event') || '').toLowerCase().split(',').map(s => s.trim()).filter(Boolean);
+  const enabled = EVENTS.filter(ev => evRaw.some(c => ev.codes.includes(c))).length ? EVENTS.filter(ev => evRaw.some(c => ev.codes.includes(c))) : EVENTS;
+  const allEvents = enabled.length >= EVENTS.length;
+  const box = ev => $(`.chk[data-ev="${ev.key}"] input`);
+  EVENTS.forEach(ev => {
+    const on = enabled.includes(ev), lab = $(`.chk[data-ev="${ev.key}"]`);
+    ev.el.style.display = on ? '' : 'none'; lab.hidden = !on;
+    lab.querySelector('span').textContent = `${ev.title} (${ev.day})`;
+  });
+  $('#evAll').hidden = !allEvents;
+  if (!allEvents) enabled.forEach(ev => { box(ev).checked = true; box(ev).disabled = true; });
+  $('#chkAll').addEventListener('change', e => enabled.forEach(ev => { box(ev).checked = e.target.checked; }));
+  enabled.forEach(ev => box(ev).addEventListener('change', () => { $('#chkAll').checked = enabled.every(x => box(x).checked); }));
+
+  const fm = $('#rsvp'), nameIn = $('#rvName'), pax = $('#rvPax'), send = $('#rvSend');
+  const max = guest.pax || 2;
+  for (let i = 1; i <= max; i++) pax.add(new Option(i + ' Orang', i, false, i === max));
+  const lockForm = () => {
+    nameIn.value = 'Khusus Tamu Undangan'; nameIn.readOnly = true;
+    send.disabled = true; send.style.opacity = '.55'; send.textContent = 'Khusus Tamu Undangan';
+    $('#rvNameHint').hidden = false;
+  };
+  if (!guest.has) lockForm();
+  else if (guest.group) {   // WhatsApp group link: every member types their own name
+    nameIn.readOnly = false; nameIn.value = ''; nameIn.classList.add('grp');
+    nameIn.placeholder = `Ketik Nama Lengkap Anda (Anggota ${guest.name})`;
+  } else nameIn.value = guest.name;   // Lock RSVP: personal name cannot be changed
+  fm.addEventListener('change', e => { if (e.target.name === 'att') $('#rvMore').classList.toggle('off', e.target.value !== 'hadir'); });
+  $('#rvMsg').addEventListener('input', e => { $('#rvCount').textContent = e.target.value.length + '/500'; });
+
+  const fmtTime = d => { d = new Date(d); return isNaN(d) ? 'Baru saja'
+    : d.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }).replace(':', '.') + ' WIB'; };
+  const wishLi = w => { const li = document.createElement('li'); li.className = 'wi'; li.dataset.key = w.name.trim().toLowerCase();
+    const b = document.createElement('b'), sm = document.createElement('small'), p = document.createElement('p');
+    b.textContent = w.name; sm.textContent = w.time; p.textContent = (w.message || '').replace(TAG, '');
+    li.append(b, sm, p); return li; };
+  async function loadWishes() {
+    if (!db) return;
+    try {
+      const { data, error } = await db.rpc('public_wishes', { p_customer: CUSTOMER_ID });
+      if (error || !Array.isArray(data) || !data.length) return;
+      const seen = new Set(), list = $('#wishes'); list.textContent = '';
+      [...data].sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).forEach(w => {
+        const name = w.name || 'Tamu Undangan', key = name.trim().toLowerCase();
+        if (seen.has(key)) return; seen.add(key);
+        list.append(wishLi({ name, time: fmtTime(w.created_at), message: w.message }));
+      });
+    } catch (e) { console.warn('wishes:', e); }
+  }
+
+  fm.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!guest.has || send.disabled) return;
+    const name = nameIn.value.trim(), msg = $('#rvMsg').value.trim(), att = fm.querySelector('[name="att"]:checked').value;
+    if (guest.group && (!name || name.toLowerCase() === guest.name.toLowerCase())) { toast('Silakan ketik nama lengkap Anda sendiri, bukan nama grup.'); nameIn.focus(); return; }
+    if (!name) { toast('Silakan isi nama Anda.'); return; }
+    if (!msg) { toast('Silakan tuliskan ucapan & doa restu Anda.'); $('#rvMsg').focus(); return; }
+    let attendance = 'hadir', guests = 1, tag;
+    if (att === 'hadir') {
+      guests = parseInt(pax.value, 10) || 1;
+      const chosen = enabled.filter(ev => box(ev).checked);
+      if (!chosen.length) { toast('Silakan pilih acara yang akan dihadiri.'); return; }
+      if (allEvents && chosen.length >= EVENTS.length) { attendance = 'hadir_semua'; tag = '[Hadir: Attend All]'; }
+      else { attendance = chosen.length === 1 && chosen[0].key === 'resepsi' ? 'hadir_resepsi' : 'hadir'; tag = `[Hadir: ${chosen.map(ev => ev.title).join(', ')}]`; }
+    } else if (att === 'tidak') { attendance = 'tidak_hadir'; tag = '[Tidak Hadir]'; }   // guests stays 1: DB requires guests >= 1
+    else { attendance = 'belum_pasti'; tag = '[Belum Pasti]'; }
+    if (!db) { toast('RSVP belum aktif. Silakan coba lagi nanti.'); return; }
+
+    const guestParam = guest.group ? `GROUP:${guest.name}` : guest.param, message = `${tag} ${msg}`;
+    const payload = { customer_id: CUSTOMER_ID, name, attendance, guests, message, guest_param: guestParam };
+    const upsert = a => db.rpc('upsert_guest_rsvp', { p_customer_id: CUSTOMER_ID, p_name: name, p_attendance: a, p_guests: guests, p_message: message, p_guest_param: guestParam });
+    const noRpc = er => er && (er.code === 'PGRST202' || /upsert_guest_rsvp/i.test(er.message || ''));
+    send.disabled = true; send.textContent = 'Mengirim...';
+    let error = null;
+    try {
+      ({ error } = await upsert(attendance));
+      if (error && attendance !== 'hadir' && attendance.startsWith('hadir') && !noRpc(error)) ({ error } = await upsert('hadir'));
+      if (noRpc(error)) {
+        ({ error } = await db.from('rsvps').insert(payload));
+        if (error && attendance !== 'hadir' && attendance.startsWith('hadir')) ({ error } = await db.from('rsvps').insert({ ...payload, attendance: 'hadir' }));
+      }
+    } catch (er) { error = er; }
+    if (error) { console.error('RSVP:', error); send.disabled = false; send.textContent = 'Kirim Konfirmasi'; toast('Gagal mengirim RSVP. Silakan coba lagi.'); return; }
+
+    const list = $('#wishes'), key = name.toLowerCase();
+    list.querySelectorAll('.empty, .wi').forEach(li => { if (li.classList.contains('empty') || li.dataset.key === key) li.remove(); });
+    list.prepend(wishLi({ name, time: 'Baru saja', message: msg })); list.scrollTop = 0;
+    $('#rvMsg').value = ''; $('#rvCount').textContent = '0/500';
+    if (guest.group) nameIn.value = '';
+    send.textContent = '✓ Terkirim';
+    // short cooldown only: personal links may resend to update (upsert overwrites the old row)
+    setTimeout(() => { send.disabled = false; send.textContent = 'Kirim Konfirmasi'; }, 5000);
+    toast('Terima kasih! Konfirmasi kehadiran Anda telah tersimpan.');
+  });
+
+  loadWishes();
+  // dashboard: mark the invitation as opened
+  if (db && guest.has) db.rpc('record_guest_open', { p_customer_id: CUSTOMER_ID, p_code: qs.get('c') || qs.get('code') || null, p_name: guest.name }).then(() => {}, () => {});
+  /* ---------- akad & resepsi background: gallery slideshow, loaded when the section nears the screen and
+     running only while it is in view ---------- */
+  {
+    const slides = [...$$('#evSlides img')];
+    let cur = 0, timer = 0;
+    const next = () => { slides[cur].classList.remove('on'); cur = (cur + 1) % slides.length; slides[cur].classList.add('on'); };
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting) {
+        slides.forEach(im => { if (!im.src) { im.decoding = 'async'; im.src = im.dataset.src; } });
+        if (!slides.some(im => im.classList.contains('on'))) slides[0].classList.add('on');
+        if (!timer) timer = setInterval(next, 5500);
+      } else { clearInterval(timer); timer = 0; }
+    }, { rootMargin: '60% 0px' }).observe($('#s4'));
+  }
+
+  /* ---------- wedding gift: copy buttons ---------- */
+  $$('.cp').forEach(b => b.onclick = async () => {
+    const lab = b.querySelector('span'), was = lab.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy); }
+    catch { const t = document.createElement('textarea'); t.value = b.dataset.copy; t.setAttribute('readonly', ''); t.style.cssText = 'position:fixed;opacity:0'; document.body.append(t); t.select(); t.setSelectionRange(0, 99999); document.execCommand('copy'); t.remove(); }
+    b.classList.add('ok'); lab.textContent = 'Tersalin!'; setTimeout(() => { b.classList.remove('ok'); lab.textContent = was; }, 1800);
+  });
+
+  /* ---------- gallery lightbox ---------- */
+  const lb = $('#lb'), lbImg = $('#lbImg'), shots = [...$$('.grid figure img')];
+  let cur = 0, lastFocus = null;
+  $('#lbTh').innerHTML = shots.map((im, i) => `<button type="button" aria-label="Foto ${i + 1}"><img src="${im.getAttribute('src')}" alt="" loading="lazy" /></button>`).join('');
+  const thumbs = [...$$('#lbTh button')];
+  const show = i => {
+    cur = (i + shots.length) % shots.length;
+    lbImg.classList.add('swap');
+    setTimeout(() => { lbImg.src = shots[cur].src; lbImg.alt = shots[cur].alt; lbImg.onload = () => lbImg.classList.remove('swap'); }, 120);
+    $('#lbN').textContent = [cur + 1, shots.length].map(n => String(n).padStart(2, '0')).join(' / ');
+    thumbs.forEach((t, k) => t.classList.toggle('cur', k === cur));
+    const t = thumbs[cur]; $('#lbTh').scrollLeft = t.offsetLeft - ($('#lbTh').clientWidth - t.offsetWidth) / 2;
+  };
+  const openLb = i => { lastFocus = document.activeElement; lb.hidden = false; document.documentElement.style.overflow = 'hidden';
+    show(i); requestAnimationFrame(() => lb.classList.add('on')); $('.lb-x').focus(); };
+  const closeLb = () => { lb.classList.remove('on'); document.documentElement.style.overflow = '';
+    setTimeout(() => { lb.hidden = true; }, 350); if (lastFocus) lastFocus.focus(); };
+  $$('.grid figure').forEach((fg, i) => { fg.addEventListener('click', () => openLb(i));
+    fg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); } }); });
+  $('.lb-x').onclick = closeLb; $('.lb-prev').onclick = () => show(cur - 1); $('.lb-next').onclick = () => show(cur + 1);
+  thumbs.forEach((t, k) => t.onclick = () => show(k));
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-main')) closeLb(); });
+  addEventListener('keydown', e => { if (lb.hidden) return;
+    if (e.key === 'Escape') closeLb(); else if (e.key === 'ArrowLeft') show(cur - 1); else if (e.key === 'ArrowRight') show(cur + 1); });
+  // swipe left / right on the big photo
+  let sx = null;
+  $('.lb-main').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  $('.lb-main').addEventListener('touchend', e => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); });
+
+  // live countdown to the akad: 31.12.2026, 08.00 WIB
+  const WED = Date.parse('2026-12-31T08:00:00+07:00'), cdEl = $$('#cd b');
+  (function tick() {
+    let s = Math.max(0, (WED - Date.now()) / 1000 | 0);
+    [86400, 3600, 60, 1].forEach((u, i) => { cdEl[i].textContent = String(s / u | 0).padStart(2, '0'); s %= u; });
+    setTimeout(tick, 1000 - Date.now() % 1000);
+  })();
+
+  // moving skies + mega mendung clouds on every landscape (cover sky starts in showCover)
+  skyOn($('.s3 .bgw canvas'), .50, .60);
+  megaSky($('.s3 .megas'), .04, .3);
+
+  // start as soon as the images are in (never wait longer than 2.5s), and never before the device-limit check
+  // answers (bounded by its 4s timeout, fails open) so a locked invitation never flashes
+  const imgs = [...$$('#stage img')];
+  Promise.all([
+    Promise.race([
+      Promise.all(imgs.map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve())),
+      new Promise(r => setTimeout(r, 2500)),
+    ]),
+    Promise.resolve(window.__joyeverAccess).catch(() => {}),
+  ]).then(showCover);
+</script>
+</body>
+</html>
