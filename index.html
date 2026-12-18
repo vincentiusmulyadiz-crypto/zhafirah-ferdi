@@ -224,14 +224,19 @@
   .s2::before, .s2::after { height: 40%; background: linear-gradient(rgba(12, 9, 8, .55), rgba(12, 9, 8, .51) 10%, rgba(12, 9, 8, .46) 20%, rgba(12, 9, 8, .4) 30%, rgba(12, 9, 8, .33) 40%, rgba(12, 9, 8, .26) 50%, rgba(12, 9, 8, .19) 60%, rgba(12, 9, 8, .12) 70%, rgba(12, 9, 8, .06) 80%, rgba(12, 9, 8, .02) 90%, rgba(12, 9, 8, 0)); }   /* eased in even steps: no band */
   .s2::before { top: 0; }
   .s2::after { bottom: 0; scale: 1 -1; }   /* same veil, mirrored: top and bottom equally light */
-  .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 1px 3px rgba(0, 0, 0, .6), 0 0 12px rgba(0, 0, 0, .35); }
-  .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 9cqw 0; }   /* clears the batik strip's lower half */
+  .s2 .top, .s2 .bot { position: relative; z-index: 2; text-shadow: 0 0 1px rgba(0, 0, 0, .7), 0 1px 3px rgba(0, 0, 0, .65), 0 0 14px rgba(0, 0, 0, .45); }
+  /* soft dark pools right behind the verse and the date block (no box edges), so white text reads on the bright photo */
+  .s2 .top::before, .s2 .bot::before { content: ''; position: absolute; z-index: -1; pointer-events: none;
+    background: radial-gradient(closest-side, rgba(12, 9, 8, .5), rgba(12, 9, 8, .36) 45%, rgba(12, 9, 8, .14) 75%, rgba(12, 9, 8, 0)); }
+  .s2 .top::before { inset: 0 -4cqw -6cqw; }
+  .s2 .bot::before { inset: -8cqw 0 2cqw; }
+  .s2 .top { padding: calc(2.6cqw + min(5 * var(--u), 23px)) 6cqw 0; }   /* clears the batik strip's lower half */
   .s2 .bot { padding: 0 6cqw 10cqw; }   /* block sits just under the faces */
-  .s2 .ar { font: 400 2cqw / 1.5 'Amiri', serif; direction: rtl; white-space: nowrap; margin-bottom: 1cqw; }
-  .s2 .tr { font: 400 1.95cqw / 1.5 var(--sans); text-align: justify; text-align-last: center; }   /* 4 lines, last one centred */
-  .s2 .src { margin-top: 1cqw; font: 600 1.9cqw / 1 var(--title); letter-spacing: .1em; }
+  .s2 .ar { font: 400 2.8cqw / 1.6 'Amiri', serif; direction: rtl; text-wrap: balance; margin-bottom: 1.2cqw; }
+  .s2 .tr { font: 500 2.75cqw / 1.5 var(--sans); text-align: center; text-wrap: pretty; }
+  .s2 .src { margin-top: 1.4cqw; font: 600 2.6cqw / 1 var(--title); letter-spacing: .1em; }
   /* save-the-date block like the reference: small caps label, hairline, big stacked date, divider, open countdown */
-  .s2 .when { font: 400 9cqw / 1.08 var(--script); text-shadow: 0 1px 8px rgba(0, 0, 0, .35); }   /* same face as the couple names, regular weight, soft shadow only */
+  .s2 .when { font: 400 9cqw / 1.08 var(--script); }   /* same face as the couple names, regular weight, soft shadow only */
   .s2 .when span { display: block; }
   .s2 .div { display: block; width: 52cqw; height: auto; margin: 1.6cqw auto 2.2cqw; opacity: .9; }   /* thin divider, as wide as the countdown */
   .cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5cqw; max-width: 52cqw; margin: 0 auto 3.4cqw; }
