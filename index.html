@@ -1384,6 +1384,7 @@
     tl.set('#hero > *', { opacity: 0, y: 16, filter: 'blur(6px)' }, 16)
       .set('#hero .names', { letterSpacing: '.06em' }, 16)
       .set('#hero', { visibility: 'visible' }, 16)
+      .set('#photo', { autoAlpha: 0 }, 16).set('#pline', { scaleX: 0 }, 16)   // hidden until their own tweens start, else they flash with the frame
       .fromTo('#frame', { autoAlpha: 0, scale: .94, transformOrigin: '50% 50%' }, { autoAlpha: 1, scale: 1, duration: 1.8, ease: 'power2.out' }, 16)
       .fromTo('#photo', { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.6, ease: 'power1.out' }, 16.5)
       .fromTo('#photo img', { scale: 1.18 }, { scale: 1, duration: 6, ease: 'power2.out' }, 16.5)
